@@ -1,0 +1,20 @@
+{
+  "name": "自然療癒之森",
+  "short_name": "自然療癒",
+  "description": "靈感源自天乙居士《自然療癒之書》：每日療癒日記、暗夜睡眠模式、呼吸引導、自然音景與情緒急救陪伴。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F0",
+  "theme_color": "#3E6B4B",
+  "lang": "zh-Hant",
+  "categories": ["health", "lifestyle", "wellness"],
+  "icons": [
+    {
+      "src": "assets/icon-only.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

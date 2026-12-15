@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3E6B4B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="自然療癒之森" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-only.png" />
+  <link rel="icon" type="image/png" href="assets/icon-only.png" />
+  <title>自然療癒之森｜《自然療癒之書》互動療癒陪伴程式</title>
+  <meta name="description" content="靈感源自天乙居士《自然療癒之書》的溫柔互動療癒空間：每日療癒日記本、睡眠模式、呼吸引導、90秒情緒浪潮、五感急救箱、內在小孩信箱與釋放儀式。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle organic sunlit hills background -->
+  <div class="bg-scenery" aria-hidden="true">
+    <div class="bg-sun"></div>
+    <svg class="bg-hills" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#E5EFE2" fill-opacity="0.7" d="M0,224L80,213.3C160,203,320,181,480,186.7C640,192,800,224,960,218.7C1120,213,1280,171,1360,149.3L1440,128L1440,320L0,320Z"></path>
+      <path fill="#D5E4CF" fill-opacity="0.55" d="M0,256L120,234.7C240,213,480,171,720,176C960,181,1200,235,1320,261.3L1440,288L1440,320L0,320Z"></path>
+    </svg>
+  </div>
+
+  <!-- Top Sanctuary Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="回到首頁">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <circle cx="18" cy="18" r="17" fill="#E8F1E5" stroke="#5A8363" stroke-width="1.2"/>
+            <circle cx="24" cy="11" r="3.2" fill="#E6C272"/>
+            <path d="M7,25 Q14,17 21,22 T31,20 L31,28 A15,15 0 0,1 7,28 Z" fill="#82A885"/>
+            <path d="M18,12 C16.5,12 15.5,13.2 15.5,14.5 C15.5,15.8 16.5,17 18,17 C19.5,17 20.5,15.8 20.5,14.5 C20.5,13.2 19.5,12 18,12 Z M12.5,24 C13.2,20.5 15.3,18.2 18,18.2 C20.7,18.2 22.8,20.5 23.5,24 C21.2,25.2 14.8,25.2 12.5,24 Z" fill="#2C4C38"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">自然療癒之森</h1>
+          <p class="brand-sub">不急、不躁、剛剛好</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button class="nav-pill active" data-tab="home">此刻安頓</button>
+        <button class="nav-pill" data-tab="breathe">呼吸與急救</button>
+        <button class="nav-pill" data-tab="letters">內在書寫</button>
+        <button class="nav-pill" data-tab="daily">日常練習</button>
+        <button class="nav-pill" data-tab="map">日記與地圖</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="guide-pill-btn" id="open-tour-btn" title="開啟新手教學導覽">
+          <span aria-hidden="true">🧭</span><span class="guide-label">新手導覽</span>
+        </button>
+        <button class="sleep-pill-btn" id="open-sleep-btn" title="開啟暗夜舒眠模式">
+          <span aria-hidden="true">🌙</span><span class="sleep-label">睡眠模式</span>
+        </button>
+        <div class="sound-header-group" title="背景音自動播放與即時音量調整">
+          <button class="sound-toggle-btn" id="sound-panel-btn" aria-label="開啟自然環境音設定">
+            <span class="sound-dot" id="sound-status-dot"></span>
+            <span class="sound-label" id="sound-btn-label">自然音景</span>
+          </button>
+          <div class="header-vol-wrap">
+            <span class="header-vol-icon" aria-hidden="true">🔊</span>
+            <input type="range" id="header-volume-slider" class="header-vol-slider" min="0" max="100" value="45" aria-label="調整背景音音量" />
+          </div>
+        </div>
+        <button class="sos-pill-btn" id="quick-sos-btn" title="情緒風暴急救箱">
+          <span aria-hidden="true">🫧</span> 接住自己
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Ambient Soundscape Popover -->
+  <aside class="sound-popover hidden" id="sound-popover" aria-label="自然環境音控制面板">
+    <div class="sound-popover-header">
+      <div>
+        <h3>🌿 重啟聽覺・自然音景</h3>
+        <p class="muted-xs">離線即時合成，可自動流轉變換，也能自選最愛的聲音</p>
+      </div>
+      <button class="icon-close-btn" id="close-sound-popover" aria-label="關閉音效面板">✕</button>
+    </div>
+
+    <div class="sound-mode-switch" role="group" aria-label="背景音播放模式">
+      <button class="sound-mode-btn active" id="sound-mode-auto" data-smode="auto">
+        ✨ 自動流轉變換
+      </button>
+      <button class="sound-mode-btn" id="sound-mode-manual" data-smode="manual">
+        🎧 自選固定音景
+      </button>
+    </div>
+
+    <div class="sound-auto-bar" id="sound-auto-bar">
+      <label for="sound-auto-interval">變換節奏：</label>
+      <select id="sound-auto-interval" class="soft-select">
+        <option value="60">每 1 分鐘柔和切換</option>
+        <option value="120" selected>每 2 分鐘柔和切換</option>
+        <option value="300">每 5 分鐘柔和切換</option>
+      </select>
+      <button class="btn-icon-soft" id="sound-next-btn" title="立即換下一個背景音">↻ 換下一個</button>
+    </div>
+
+    <div class="sound-grid" id="sound-preset-grid">
+      <button class="sound-card" data-sound="rain">
+        <span class="sound-emoji">🌧️</span>
+        <span class="sound-name">森林微雨</span>
+        <span class="sound-desc">洗去紛雜思緒</span>
+      </button>
+      <button class="sound-card" data-sound="ocean">
+        <span class="sound-emoji">🌊</span>
+        <span class="sound-name">晨曦海浪</span>
+        <span class="sound-desc">跟隨潮汐緩呼吸</span>
+      </button>
+      <button class="sound-card" data-sound="wind">
+        <span class="sound-emoji">🍃</span>
+        <span class="sound-name">山谷微風</span>
+        <span class="sound-desc">溫柔拂過心間</span>
+      </button>
+      <button class="sound-card" data-sound="bowl">
+        <span class="sound-emoji">🎐</span>
+        <span class="sound-name">暖心頌缽</span>
+        <span class="sound-desc">432Hz 靜心共鳴</span>
+      </button>
+    </div>
+
+    <p class="sound-status-hint" id="sound-status-hint">點選上方「自動流轉變換」即可輪播四種自然音景，或直接點選喜歡的背景音固定播放。</p>
+
+    <div class="sound-volume-row">
+      <label for="sound-volume">音量</label>
+      <input type="range" id="sound-volume" min="0" max="100" value="45" />
+      <button class="btn-text-sm" id="stop-sound-btn">靜音</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Sanctuary -->
+  <main class="app-main">
+
+    <!-- ==================== TAB 1: HOME (此刻安頓) ==================== -->
+    <section class="tab-view active" id="view-home" aria-label="此刻安頓">
+      <!-- Greeting Hero with Interactive Forest Growth & Daily Diary Cards -->
+      <div class="hero-card">
+        <div class="hero-text">
+          <div class="hero-badge-row">
+            <span class="greeting-badge" id="greeting-time-badge">溫柔陪伴中</span>
+            <button class="privacy-shield-btn" id="open-privacy-shield-btn" title="查看零上傳本機隱私保證">
+              🔒 純本機私密・站方也看不到
+            </button>
+          </div>
+          <h2 class="hero-title" id="greeting-title">你好，歡迎回到自己身邊</h2>
+          <p class="hero-lead">療癒不是「變好」，而是「靠近自己」。你不需要馬上做到很多，每一次對自己的覺察，都是療癒的開始。</p>
+        </div>
+        <div class="hero-quick-stats">
+          <button class="mini-stat mini-stat-btn" id="hero-stat-seeds-btn" title="點擊前往療癒地圖，點亮內在森林微光">
+            <span class="mini-stat-stage" id="stat-forest-stage">🌱 靜心萌芽</span>
+            <span class="mini-stat-num" id="stat-seeds">0</span>
+            <span class="mini-stat-label">內在森林微光</span>
+            <span class="mini-stat-hint">完成微練習灌溉森林 →</span>
+          </button>
+          <button class="mini-stat mini-stat-btn" id="hero-stat-diary-btn" title="點擊打開每日療癒日記本">
+            <span class="mini-stat-stage" id="stat-diary-days">📓 開始記錄</span>
+            <span class="mini-stat-num" id="stat-entries">0</span>
+            <span class="mini-stat-label">每日療癒日記</span>
+            <span class="mini-stat-hint">翻開今日日記本 →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1: Mood Weather Check-in -->
+      <div class="sanctuary-card">
+        <div class="card-header-row">
+          <div>
+            <span class="chapter-tag">傾聽情緒・情緒命名</span>
+            <h3>此刻，你心裡的天氣是什麼樣子？</h3>
+            <p class="card-subtitle">點選最貼近現在的感受——當我們說出「我現在感到___」，情緒強度就會自然緩和。</p>
+          </div>
+        </div>
+
+        <div class="mood-grid" id="mood-selector"></div>
+
+        <!-- Mood Thermometer & Instant Gentle Guidance -->
+        <div class="mood-response hidden" id="mood-response-box">
+          <div class="mood-intensity-row">
+            <label for="mood-temp-slider">此刻這份感受的濃度：<strong id="mood-temp-val">5</strong> / 10</label>
+            <input type="range" id="mood-temp-slider" min="1" max="10" value="5" />
+          </div>
+          <div class="empathy-quote-box">
+            <p class="empathy-prefix" id="mood-naming-sentence"></p>
+            <p class="empathy-message" id="mood-empathy-text"></p>
+            <p class="empathy-signal" id="mood-signal-text"></p>
+          </div>
+          <div class="mood-action-row">
+            <button class="btn-primary" id="mood-start-practice-btn">開始 1 分鐘溫柔練習</button>
+            <button class="btn-soft" id="mood-save-checkin-btn">記進今日日記</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Permission Card + Fast Entry Grid -->
+      <div class="two-col-grid">
+        <!-- Daily Permission Card -->
+        <div class="sanctuary-card permission-card-shell">
+          <div class="card-header-row">
+            <div>
+              <span class="chapter-tag">溫柔照顧・每日允許時刻</span>
+              <h3>今日給自己的溫柔允許</h3>
+            </div>
+            <button class="btn-icon-soft" id="draw-permission-btn" title="換一張允許卡">↻ 抽一張</button>
+          </div>
+          <div class="permission-paper" id="permission-card-display">
+            <p class="permission-kicker" id="permission-kicker">你可以「慢」</p>
+            <blockquote class="permission-quote" id="permission-quote">「我現在的速度，剛剛好。」</blockquote>
+            <p class="permission-practice" id="permission-practice"></p>
+            <span class="permission-ref" id="permission-ref"></span>
+          </div>
+          <div class="permission-footer">
+            <button class="btn-soft btn-full" id="accept-permission-btn">🌿 收進今日日記</button>
+          </div>
+        </div>
+
+        <!-- Quick Easy-Start Cards -->
+        <div class="sanctuary-card">
+          <span class="chapter-tag">一鍵上手・3 分鐘小陪伴</span>
+          <h3>今天想怎麼溫柔對待自己？</h3>
+          <div class="quick-launch-list">
+            <button class="quick-launch-item" data-jump="map:my-journal">
+              <span class="ql-icon">📓</span>
+              <div class="ql-body">
+                <strong>寫一篇今日療癒日記</strong>
+                <span>記錄心情、身體感受與今天值得肯定的小事</span>
+              </div>
+              <span class="ql-arrow">→</span>
+            </button>
+            <button class="quick-launch-item" id="quick-sleep-launch">
+              <span class="ql-icon">🌙</span>
+              <div class="ql-body">
+                <strong>進入暗夜睡眠模式</strong>
+                <span>護眼微光、定時關音、4-7-8 助眠月光呼吸</span>
+              </div>
+              <span class="ql-arrow">→</span>
+            </button>
+            <button class="quick-launch-item" data-jump="breathe:wave90">
+              <span class="ql-icon">🌊</span>
+              <div class="ql-body">
+                <strong>90 秒情緒海浪陪伴</strong>
+                <span>不壓抑也不淹沒，靜靜陪情緒流過</span>
+              </div>
+              <span class="ql-arrow">→</span>
+            </button>
+            <button class="quick-launch-item" data-jump="breathe:sos">
+              <span class="ql-icon">🫧</span>
+              <div class="ql-body">
+                <strong>5-4-3-2-1 五感著陸急救</strong>
+                <span>焦慮混亂時，把心拉回安全當下</span>
+              </div>
+              <span class="ql-arrow">→</span>
+            </button>
+            <button class="quick-launch-item" data-jump="letters:release">
+              <span class="ql-icon">🕊️</span>
+              <div class="ql-body">
+                <strong>寫一封「釋放信」與過去和解</strong>
+                <span>寫下說不出口的話，交給微光或落葉帶走</span>
+              </div>
+              <span class="ql-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BREATHE & SOS (呼吸與急救) ==================== -->
+    <section class="tab-view" id="view-breathe" aria-label="呼吸與情緒急救">
+      <div class="subtab-bar" role="tablist">
+        <button class="subtab-btn active" data-subtab="breathe-guide" role="tab">🌬️ 呼吸與 90 秒海浪</button>
+        <button class="subtab-btn" data-subtab="sos-grounding" role="tab">🫧 五感著陸急救</button>
+        <button class="subtab-btn" data-subtab="sos-anxiety" role="tab">🍃 焦慮分類與轉換</button>
+        <button class="subtab-btn" data-subtab="sos-stability" role="tab">🛟 我的穩定清單</button>
+      </div>
+
+      <!-- Subtab: Breathing & 90s Wave -->
+      <div class="subtab-panel active" id="panel-breathe-guide">
+        <div class="sanctuary-card breathing-studio">
+          <div class="breathing-mode-pills" id="breathing-mode-selector">
+            <button class="mode-pill active" data-mode="426">4-2-6 情緒急救<small>快速降溫安神</small></button>
+            <button class="mode-pill" data-mode="478">4-7-8 助眠安神<small>睡前深層放鬆</small></button>
+            <button class="mode-pill" data-mode="wave90">90秒情緒海浪<small>陪伴情緒流過</small></button>
+            <button class="mode-pill" data-mode="calm60">1分鐘呼吸覺察<small>溫柔回到當下</small></button>
+          </div>
+
+          <p class="breathing-mode-desc" id="breathing-mode-desc"></p>
+
+          <div class="breath-stage">
+            <div class="breath-halo-outer" id="breath-halo-outer"></div>
+            <div class="breath-orb" id="breath-orb">
+              <span class="breath-phase-label" id="breath-phase-label">準備好了嗎</span>
+              <span class="breath-countdown" id="breath-countdown">輕按開始</span>
+            </div>
+          </div>
+
+          <p class="breath-whisper" id="breath-whisper">「你安全了」、「你可以放鬆」、「你被支持著」</p>
+
+          <div class="breath-controls">
+            <button class="btn-primary btn-lg" id="breath-toggle-btn">開始陪伴呼吸</button>
+            <button class="btn-soft" id="breath-reset-btn">重設</button>
+            <label class="chime-toggle">
+              <input type="checkbox" id="breath-chime-checkbox" checked />
+              <span>柔和頌缽提示音</span>
+            </label>
+          </div>
+          <p class="breath-meta" id="breath-cycle-info">已完成 0 個呼吸循環</p>
+        </div>
+      </div>
+
+      <!-- Subtab: 5-4-3-2-1 Grounding -->
+      <div class="subtab-panel" id="panel-sos-grounding">
+        <div class="sanctuary-card">
+          <span class="chapter-tag">穿越風暴・焦慮來襲時</span>
+          <h3>5-4-3-2-1 五感著陸練習</h3>
+          <p class="card-subtitle">焦慮是「對未來的想像」，療癒發生在「此時此刻」。慢慢環顧四周，點亮每一個當下的感官錨點。</p>
+
+          <div class="grounding-list" id="grounding-steps-container"></div>
+
+          <div class="grounding-done-banner hidden" id="grounding-done-banner">
+            <p>✨ 你做得很好。現在請輕輕對自己說：「謝謝你提醒我，但我現在是安全的。」</p>
+            <button class="btn-soft" id="grounding-reset-btn">再練習一次</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab: Anxiety Sorter & Reframer -->
+      <div class="subtab-panel" id="panel-sos-anxiety">
+        <div class="two-col-grid">
+          <div class="sanctuary-card">
+            <span class="chapter-tag">穿越風暴・焦慮分類</span>
+            <h3>把焦慮寫出來，分清能控制與能放手的</h3>
+            <p class="card-subtitle">當擔憂留在腦中會變得巨大；寫下來後問自己：「這是我能控制的嗎？」</p>
+
+            <div class="form-stack">
+              <label class="field-label" for="anxiety-input">現在最讓你擔憂的一件事</label>
+              <input type="text" id="anxiety-input" class="soft-input" placeholder="例如：明天的簡報會不會表現不好、別人怎麼看我…" />
+
+              <div class="anxiety-choice-row">
+                <button class="btn-primary" id="anxiety-controllable-btn">🌱 我能控制一部分</button>
+                <button class="btn-soft" id="anxiety-uncontrollable-btn">🍃 我無法控制，練習放手</button>
+              </div>
+            </div>
+
+            <div class="anxiety-followup hidden" id="anxiety-controllable-box">
+              <label class="field-label" for="anxiety-tiny-step">那我現在可以做的一件「極小步驟」是什麼？</label>
+              <div class="inline-action-row">
+                <input type="text" id="anxiety-tiny-step" class="soft-input" placeholder="例如：只先整理前兩頁重點就好…" />
+                <button class="btn-primary" id="save-tiny-step-btn">記下來</button>
+              </div>
+            </div>
+
+            <div class="anxiety-columns">
+              <div class="anxiety-col">
+                <h4>🌱 我能採取的小行動</h4>
+                <ul class="soft-list" id="controllable-list"></ul>
+              </div>
+              <div class="anxiety-col">
+                <h4>🍃 已溫柔放手交給時間</h4>
+                <ul class="soft-list" id="released-anxiety-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="sanctuary-card">
+            <span class="chapter-tag">溫柔轉念・語言轉換</span>
+            <h3>把「我很焦慮」換成「我在關心」</h3>
+            <p class="card-subtitle">焦慮其實是過度關心的表現。試著換一種更溫柔的說法，降低自我批評。</p>
+
+            <div class="form-stack">
+              <label class="field-label" for="reframe-fear">我現在很害怕／很焦慮…</label>
+              <input type="text" id="reframe-fear" class="soft-input" placeholder="例如：怕讓家人失望、怕自己不夠好" />
+              <label class="field-label" for="reframe-care">其實，是因為我很在乎…</label>
+              <input type="text" id="reframe-care" class="soft-input" placeholder="例如：我很珍惜家人的感受、我想認真對待這件事" />
+              <label class="field-label" for="reframe-maybe">改寫未知的可能性：「也許這會帶來…」</label>
+              <input type="text" id="reframe-maybe" class="soft-input" placeholder="例如：一次更認識自己步調的機會" />
+              <button class="btn-primary" id="generate-reframe-btn">生成溫柔自我安撫句</button>
+            </div>
+
+            <div class="reframe-result hidden" id="reframe-result-box">
+              <p id="reframe-output-text"></p>
+              <button class="btn-soft btn-sm" id="save-reframe-btn">收進今日日記</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab: Personal Stability Checklist -->
+      <div class="subtab-panel" id="panel-sos-stability">
+        <div class="sanctuary-card">
+          <span class="chapter-tag">穿越風暴・接住自己的那一刻</span>
+          <h3>專屬「穩定清單」：混亂時不用思考，直接去做</h3>
+          <p class="card-subtitle">預先整理好能讓你快速回穩的小事，情緒如浪潮湧來時，就打開這裡挑一件陪自己。</p>
+
+          <div class="inline-action-row" style="margin-bottom: 16px;">
+            <input type="text" id="stability-new-item" class="soft-input" placeholder="新增一件能讓你安心的小事（如：抱毛毯、聽某首歌、摸摸寵物）" />
+            <button class="btn-primary" id="add-stability-btn">新增</button>
+          </div>
+
+          <div class="checklist-grid" id="stability-checklist"></div>
+
+          <div class="anchor-box">
+            <h4>🪨 我的「安全錨點」</h4>
+            <p class="muted-xs">一個讓你感到踏實的小動作或隨身物品（如雙腳踏實踩地板、握著小石頭、輕拍胸口說「我在這裡」）：</p>
+            <div class="inline-action-row">
+              <input type="text" id="safety-anchor-input" class="soft-input" placeholder="寫下你的專屬安全錨點…" />
+              <button class="btn-soft" id="save-anchor-btn">儲存錨點</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INNER LETTERS (內在書寫) ==================== -->
+    <section class="tab-view" id="view-letters" aria-label="內在小孩與釋放信">
+      <div class="subtab-bar" role="tablist">
+        <button class="subtab-btn active" data-subtab="inner-child" role="tab">🧸 給內在小孩的信</button>
+        <button class="subtab-btn" data-subtab="release-ritual" role="tab">🕊️ 和解「釋放信」儀式</button>
+      </div>
+
+      <!-- Subtab: Inner Child Letter -->
+      <div class="subtab-panel active" id="panel-inner-child">
+        <div class="two-col-grid">
+          <div class="sanctuary-card letter-paper-card">
+            <span class="chapter-tag">內在小孩・擁抱最真實的自己</span>
+            <h3>寫給小小自己的溫柔信</h3>
+            <p class="card-subtitle">他不需要你「馬上修復」，只需要你「願意看見」。試著用現在成熟溫柔的語氣，陪陪那個童年的你。</p>
+
+            <div class="prompt-chips" id="inner-child-prompts">
+              <button class="prompt-chip" data-text="親愛的你，這些年我都沒有忘記……">親愛的你，這些年我都沒有忘記…</button>
+              <button class="prompt-chip" data-text="我知道你當時真的很難受，我很抱歉那時候你沒有人可以依靠。現在我長大了，我會陪著你走過來。">我知道你當時真的很難受…</button>
+              <button class="prompt-chip" data-text="你可以放心，我在這裡，我會一直陪著你。未來我想帶你一起過這樣的生活：">你可以放心，我在這裡…</button>
+            </div>
+
+            <textarea id="inner-child-textarea" class="letter-textarea" rows="8" placeholder="在這裡慢慢寫下你想對小時候的自己說的話…&#10;（所有文字僅儲存在你的裝置本機，不會上傳到任何地方）"></textarea>
+
+            <div class="letter-actions">
+              <button class="btn-primary" id="save-inner-letter-btn">💌 珍藏到心靈信箱</button>
+              <button class="btn-soft" id="read-aloud-mode-btn">🔊 靜靜唸給自己聽</button>
+            </div>
+          </div>
+
+          <div class="sanctuary-card">
+            <span class="chapter-tag">心靈信箱</span>
+            <h3>曾寫給內在小孩的承諾</h3>
+            <p class="card-subtitle">每一次回看，都是在提醒內在小孩：「你不再孤單。」</p>
+            <div id="inner-letters-archive" class="archive-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab: Release Letter Ritual -->
+      <div class="subtab-panel" id="panel-release-ritual">
+        <div class="sanctuary-card release-card">
+          <span class="chapter-tag">內在和解・釋放舊傷</span>
+          <h3>寫一封「釋放信」，把情緒交還給過去</h3>
+          <p class="card-subtitle">這封信可以是給某人、某個事件、未曾說出口的委屈，或過去苛責自己的聲音。<strong>這封信不會被存檔</strong>——完成儀式後，它將化作自然元素溫柔消散。</p>
+
+          <div id="release-editor-stage">
+            <input type="text" id="release-to-input" class="soft-input" placeholder="想交還給誰／哪一段過去？（選填）" style="margin-bottom: 12px;" />
+            <textarea id="release-textarea" class="letter-textarea release-paper" rows="7" placeholder="放心把心裡長年沒說出口的話、痛與委屈都倒在這裡吧…&#10;沒有人會看到，寫完後我們一起送它離開。"></textarea>
+
+            <p class="field-label" style="margin-top: 16px;">選擇你想要的釋放儀式：</p>
+            <div class="ritual-choice-grid">
+              <button class="ritual-btn" data-ritual="fire">
+                <span class="ritual-emoji">✨</span>
+                <strong>化作微光餘燼</strong>
+                <span>化為溫暖星火升入夜空</span>
+              </button>
+              <button class="ritual-btn" data-ritual="earth">
+                <span class="ritual-emoji">🍃</span>
+                <strong>化作落葉歸土</strong>
+                <span>隨風飄落滋養大地重生</span>
+              </button>
+              <button class="ritual-btn" data-ritual="water">
+                <span class="ritual-emoji">⛵</span>
+                <strong>摺成紙船漂遠</strong>
+                <span>順著平靜水面緩緩流走</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Animation Stage -->
+          <div id="release-canvas-stage" class="release-canvas-stage hidden">
+            <canvas id="release-canvas" width="760" height="360"></canvas>
+            <div class="release-overlay-message hidden" id="release-done-overlay">
+              <p class="release-done-quote">「我們已經走出來了，我們可以開始新的故事。」</p>
+              <p class="muted-sm">這份情緒已經被溫柔釋放，不留一絲痕跡。請深呼吸一次，抱抱現在的自己。</p>
+              <button class="btn-primary" id="release-again-btn">回到安靜頁面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DAILY PRACTICES (日常練習) ==================== -->
+    <section class="tab-view" id="view-daily" aria-label="日常身心療癒練習">
+      <div class="subtab-bar" role="tablist">
+        <button class="subtab-btn active" data-subtab="three-questions" role="tab">🍵 三問自我照顧</button>
+        <button class="subtab-btn" data-subtab="body-scan" role="tab">🧘 身體掃描</button>
+        <button class="subtab-btn" data-subtab="stress-check" role="tab">⚖️ 壓力覺察</button>
+        <button class="subtab-btn" data-subtab="boundaries" role="tab">💬 溫柔界線表達</button>
+        <button class="subtab-btn" data-subtab="bedtime" role="tab">🌙 睡前安撫儀式</button>
+      </div>
+
+      <!-- Three-Question Self-Care -->
+      <div class="subtab-panel active" id="panel-three-questions">
+        <div class="sanctuary-card">
+          <span class="chapter-tag">溫柔照顧・覺察 ＋ 回應</span>
+          <h3>五分鐘「三問自我照顧法」</h3>
+          <p class="card-subtitle">自我照顧不只是泡澡與喝茶，而是願意停下來聽見自己、把自己放進優先順序中。</p>
+
+          <div class="form-stack">
+            <label class="field-label" for="tq-1">1. 我現在的感受是什麼？（不評判，如實寫下）</label>
+            <input type="text" id="tq-1" class="soft-input" placeholder="例如：肩膀很緊、腦袋轉不停、有點想要安靜一下…" />
+
+            <label class="field-label" for="tq-2">2. 我現在最需要的是什麼？</label>
+            <input type="text" id="tq-2" class="soft-input" placeholder="例如：二十分鐘不看手機的留白、一杯溫熱的水、被理解…" />
+
+            <label class="field-label" for="tq-3">3. 我可以怎麼溫柔地回應自己？（今天第一件只為自己做的小事）</label>
+            <input type="text" id="tq-3" class="soft-input" placeholder="例如：把非緊急的事延後，先去散步十分鐘…" />
+
+            <div class="action-row-end">
+              <button class="btn-primary" id="save-tq-btn">🌿 收進今日日記</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Body Scan -->
+      <div class="subtab-panel" id="panel-body-scan">
+        <div class="sanctuary-card">
+          <span class="chapter-tag">身心日常・身體是最誠實的夥伴</span>
+          <h3>互動身體掃描：從頭到腳傾聽身體</h3>
+          <p class="card-subtitle">不需評價，只是像老朋友一樣溫柔觀察：「我哪裡緊？哪裡溫暖？哪裡舒服？」點選每個部位送去一份關照。</p>
+
+          <div class="body-scan-layout">
+            <div class="body-zones-list" id="body-zones-list"></div>
+            <div class="body-scan-detail" id="body-scan-detail">
+              <span class="body-zone-badge" id="bs-badge">部位 1 / 6</span>
+              <h4 id="bs-title">頭頂、額頭與眉心</h4>
+              <p class="bs-guide" id="bs-guide"></p>
+              <div class="bs-feel-row">
+                <span>這個部位現在感覺像：</span>
+                <div class="bs-tag-group" id="bs-feel-tags">
+                  <button class="bs-tag" data-feel="緊繃">緊繃</button>
+                  <button class="bs-tag" data-feel="疲憊">疲憊</button>
+                  <button class="bs-tag" data-feel="溫暖">溫暖</button>
+                  <button class="bs-tag" data-feel="平靜放鬆">平靜放鬆</button>
+                </div>
+              </div>
+              <div class="bs-thanks-box">
+                <p id="bs-affirmation">深呼吸三次，在心裡輕輕說一句：「謝謝你，身體。」</p>
+                <button class="btn-primary" id="bs-next-btn">溫柔鬆開，前往下一個部位 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stress Check -->
+      <div class="subtab-panel" id="panel-stress-check">
+        <div class="sanctuary-card">
+          <span class="chapter-tag">溫柔照顧・從壓力中找到平衡感</span>
+          <h3>身體會說實話：壓力五大徵兆自我檢核</h3>
+          <p class="card-subtitle">勾選這週出現的訊號。接受「有些日子只能做到 70%」的自己，調整比堅持更有力量。</p>
+
+          <div class="stress-signs-grid" id="stress-signs-grid"></div>
+
+          <div class="stress-feedback-box" id="stress-feedback-box">
+            <h4>此刻的溫柔提醒</h4>
+            <p id="stress-feedback-text">勾選上方項目，看看身體正在向你傳遞什麼訊號。</p>
+            <div class="eustress-compare">
+              <div class="compare-pill good">
+                <strong>好壓力 (Eustress)</strong>
+                <span>有動力、有挑戰性，讓人期待並成長</span>
+              </div>
+              <div class="compare-pill bad">
+                <strong>壞壓力 (Distress)</strong>
+                <span>持續疲憊、情緒低落、覺得快失去控制</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gentle Boundaries & I-Messages -->
+      <div class="subtab-panel" id="panel-boundaries">
+        <div class="sanctuary-card">
+          <span class="chapter-tag">關係與界線・溫柔而堅定</span>
+          <h3>界線與「我」訊息好好說話練習器</h3>
+          <p class="card-subtitle">說「不」不是冷漠，而是在說「對我自己是的」。先練習寫下來，讓語言成為連結而非傷害的橋樑。</p>
+
+          <div class="scenario-pills" id="boundary-scenario-pills"></div>
+
+          <div class="boundary-transform-grid">
+            <div class="transform-card old">
+              <span class="t-label">容易引發防衛或壓抑的說法</span>
+              <p id="boundary-old-example"></p>
+            </div>
+            <div class="transform-card new">
+              <span class="t-label">溫柔而堅定的「我」訊息範例</span>
+              <p id="boundary-new-example"></p>
+            </div>
+          </div>
+
+          <div class="form-stack" style="margin-top: 18px;">
+            <label class="field-label">換你試著寫一句給自己的練習（選填）：</label>
+            <div class="imsg-builder">
+              <div class="imsg-row">
+                <span>當</span>
+                <input type="text" id="imsg-when" class="soft-input" placeholder="發生某件事時（如：臨時增加任務）" />
+              </div>
+              <div class="imsg-row">
+                <span>我感覺</span>
+                <input type="text" id="imsg-feel" class="soft-input" placeholder="內心的真實感受（如：有點喘不過氣／受傷）" />
+              </div>
+              <div class="imsg-row">
+                <span>我希望</span>
+                <input type="text" id="imsg-need" class="soft-input" placeholder="具體且尊重彼此的請求（如：能先保留今晚休息時間）" />
+              </div>
+            </div>
+            <div class="imsg-preview-box">
+              <p id="imsg-preview-text">「當……時，我感覺……，我希望我們可以……」</p>
+              <div class="inline-btn-group">
+                <button class="btn-soft btn-sm" id="copy-imsg-btn">複製這句話</button>
+                <button class="btn-primary btn-sm" id="save-imsg-btn">收進今日日記</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bedtime Ritual & 3 Small Joys -->
+      <div class="subtab-panel" id="panel-bedtime">
+        <div class="two-col-grid">
+          <div class="sanctuary-card bedtime-card">
+            <span class="chapter-tag">身心日常・睡眠是療癒的起點</span>
+            <h3>今晚的安心入眠儀式</h3>
+            <p class="card-subtitle">放下世界的喧囂，一步步讓神經系統知道：「今天已經安全結束了。」</p>
+            <div id="bedtime-steps-list" class="checklist-stack"></div>
+            <div class="bedtime-mantra">
+              <p>🌙 睡前輕聲對自己說：</p>
+              <blockquote>「今天辛苦了，你已經做得很好了，現在可以安心休息了。」</blockquote>
+              <div class="inline-btn-group">
+                <button class="btn-soft btn-sm" id="bedtime-sound-btn">🌊 開啟海浪助眠音</button>
+                <button class="btn-primary btn-sm" id="bedtime-enter-sleep-btn">🌙 進入暗夜睡眠模式</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sanctuary-card">
+            <span class="chapter-tag">自我和解・日常微光肯定</span>
+            <h3>今日三件小肯定 ／ 小確幸</h3>
+            <p class="card-subtitle">比起「我還差什麼」，更重要的是看見「我已經做了什麼」。哪怕只是今天願意起床、好好吃了一頓飯。</p>
+            <div class="form-stack">
+              <input type="text" id="joy-1" class="soft-input" placeholder="1. 今天我做得不錯的一件小事，或一個微小喜悅…" />
+              <input type="text" id="joy-2" class="soft-input" placeholder="2. 另一個我想感謝自己／感謝今天的片刻…" />
+              <input type="text" id="joy-3" class="soft-input" placeholder="3. 最後一句送給今天自己的溫柔鼓勵…" />
+              <button class="btn-primary" id="save-joys-btn">✨ 收進今日日記</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DIARY & HEALING MAP (日記與地圖) ==================== -->
+    <section class="tab-view" id="view-map" aria-label="每日療癒日記與地圖">
+      <div class="subtab-bar" role="tablist">
+        <button class="subtab-btn active" data-subtab="my-journal" role="tab">📓 每日療癒日記本</button>
+        <button class="subtab-btn" data-subtab="book-map" role="tab">🌱 內在森林療癒地圖</button>
+      </div>
+
+      <!-- Daily Healing Diary (Calendar + Daily Composer + Timeline) -->
+      <div class="subtab-panel active" id="panel-my-journal">
+        <div class="diary-layout">
+          <!-- Left: Monthly Footprint Calendar & Export -->
+          <div class="sanctuary-card diary-sidebar-card">
+            <div class="diary-cal-header">
+              <button class="btn-icon-soft" id="cal-prev-month" aria-label="上個月">‹</button>
+              <strong id="cal-month-label">2026 年 12 月</strong>
+              <button class="btn-icon-soft" id="cal-next-month" aria-label="下個月">›</button>
+            </div>
+            <div class="diary-weekdays" aria-hidden="true">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="diary-cal-grid" id="diary-cal-grid"></div>
+
+            <div class="diary-cal-legend">
+              <span><i class="legend-dot has-entry"></i> 有日記陪伴</span>
+              <button class="btn-text-sm" id="cal-jump-today">回到今天</button>
+            </div>
+
+            <div class="diary-summary-pill">
+              <p>📓 累積陪伴 <strong id="diary-total-days">0</strong> 天・共 <strong id="diary-total-notes">0</strong> 則紀錄</p>
+              <p class="muted-xs">你每天的心情、三問照顧與微光都會自動收進這本日記本。</p>
+            </div>
+
+            <div class="inline-btn-group" style="margin-top: 12px;">
+              <button class="btn-primary btn-sm" id="open-google-export-btn">☁️ 匯出到 Google</button>
+              <button class="btn-soft btn-sm" id="export-journal-btn">⬇ 文字檔</button>
+              <button class="btn-text-danger btn-sm" id="clear-journal-btn">清空</button>
+            </div>
+          </div>
+
+          <!-- Right: Selected Day Composer + Daily Entries -->
+          <div class="diary-main-col">
+            <div class="sanctuary-card diary-composer-card">
+              <div class="card-header-row">
+                <div>
+                  <span class="chapter-tag">🔒 純本機私密保存・連網站管理員也完全看不到</span>
+                  <h3 id="diary-selected-date-title">2026/12/15 療癒日記</h3>
+                </div>
+                <div class="inline-btn-group">
+                  <button class="btn-icon-soft" id="diary-gcal-day-btn" title="將這一天的日記加入 Google 行事曆">📅 加到 Google 行事曆</button>
+                  <button class="btn-icon-soft" id="diary-inspire-btn">✨ 給我一個書寫靈感</button>
+                </div>
+              </div>
+
+              <div class="diary-mood-picker" id="diary-mood-picker" aria-label="選擇今日代表心情"></div>
+
+              <div class="form-stack">
+                <input type="text" id="diary-title-input" class="soft-input" placeholder="今日一句小標題（選填，例如：允許自己慢下來的一天）" />
+                <textarea id="diary-content-input" class="letter-textarea" rows="5" placeholder="寫下今天發生的事、身體的感覺，或想對自己說的溫柔話…&#10;不用文筆優美，只要真實陪伴自己。"></textarea>
+                <div class="action-row-end">
+                  <button class="btn-primary" id="save-diary-btn">📓 存入這一天日記</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sanctuary-card">
+              <div class="card-header-row" style="margin-bottom: 12px;">
+                <div>
+                  <h3 id="diary-list-heading">這一天的陪伴足跡</h3>
+                  <p class="muted-xs">包含你寫的日記、心情天氣、三問自我照顧與微光肯定</p>
+                </div>
+                <div class="journal-filter-row" id="journal-filter-row" style="margin-bottom: 0;">
+                  <button class="filter-chip active" data-filter="day">只看這一天</button>
+                  <button class="filter-chip" data-filter="all">全部歷史</button>
+                  <button class="filter-chip" data-filter="diary">日記</button>
+                  <button class="filter-chip" data-filter="mood">心情</button>
+                  <button class="filter-chip" data-filter="care">自我照顧</button>
+                  <button class="filter-chip" data-filter="joy">微光肯定</button>
+                </div>
+              </div>
+              <div id="journal-timeline" class="archive-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book Healing Map -->
+      <div class="subtab-panel" id="panel-book-map">
+        <div class="sanctuary-card map-header-card">
+          <div class="map-header-flex">
+            <div>
+              <span class="chapter-tag">《自然療癒之書》精華導覽・灌溉你的內在森林</span>
+              <h3>五十個溫柔的相遇：點亮微光有什麼用？</h3>
+              <p class="card-subtitle">每完成一項小練習並「點亮微光」，就會為你的內在森林累積成長能量（萌芽 → 綠意 → 成林 → 繁花），並自動記下足跡，提醒自己正在一步步靠近真實的自己。</p>
+            </div>
+            <div class="forest-progress-pill">
+              <span class="forest-emoji" id="map-forest-emoji">🌱</span>
+              <div>
+                <strong id="map-progress-text">已點亮 0 / 50 顆微光</strong>
+                <div class="muted-xs" id="map-forest-stage-desc">目前階段：靜心萌芽</div>
+                <div class="progress-track"><div class="progress-fill" id="map-progress-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapters-accordion" id="chapters-accordion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SLEEP SANCTUARY OVERLAY (暗夜睡眠模式) ==================== -->
+  <section class="sleep-overlay hidden" id="sleep-overlay" role="dialog" aria-modal="true" aria-label="暗夜睡眠模式">
+    <div class="sleep-dimmer" id="sleep-dimmer"></div>
+    <div class="sleep-stars" aria-hidden="true"></div>
+
+    <div class="sleep-inner">
+      <div class="sleep-top-bar">
+        <div class="sleep-title-group">
+          <span class="sleep-moon-icon">🌙</span>
+          <div>
+            <h2>暗夜舒眠空間</h2>
+            <p id="sleep-timer-status">倒數自動關音：未設定</p>
+          </div>
+        </div>
+        <button class="sleep-exit-btn" id="close-sleep-btn">☀ 退出睡眠模式</button>
+      </div>
+
+      <!-- Dim Moonlight Breathing Orb -->
+      <div class="sleep-center-stage">
+        <div class="sleep-orb" id="sleep-breath-orb">
+          <span class="sleep-orb-phase" id="sleep-orb-phase">晚安</span>
+          <span class="sleep-orb-count" id="sleep-orb-count">4-7-8 助眠呼吸</span>
+        </div>
+        <blockquote class="sleep-mantra-text" id="sleep-mantra-text">
+          「今天辛苦了，你已經做得很好了，現在可以安心休息了。」
+        </blockquote>
+        <div class="sleep-breath-actions">
+          <button class="sleep-btn-primary" id="sleep-breath-toggle">開始 4-7-8 助眠呼吸</button>
+          <button class="sleep-btn-ghost" id="sleep-next-mantra">換一句晚安安撫語</button>
+        </div>
+      </div>
+
+      <!-- Put Worry Away for Tomorrow -->
+      <div class="sleep-worry-box">
+        <label for="sleep-worry-input">腦袋還停不下來嗎？把今晚的煩惱輕輕放到明天再說：</label>
+        <div class="inline-action-row">
+          <input type="text" id="sleep-worry-input" class="sleep-input" placeholder="寫下一個盤旋的念頭，交給明天的自己…" />
+          <button class="sleep-btn-ghost" id="sleep-release-worry-btn">✨ 放到明天</button>
+        </div>
+      </div>
+
+      <!-- Sleep Controls Grid: Soundscape + Auto-off Timer + Dimmer -->
+      <div class="sleep-controls-grid">
+        <div class="sleep-control-card">
+          <h4>🎧 助眠背景音</h4>
+          <div class="sleep-chip-row" id="sleep-sound-chips">
+            <button class="sleep-chip" data-sleep-sound="auto">✨ 自動流轉</button>
+            <button class="sleep-chip" data-sleep-sound="ocean">🌊 海浪</button>
+            <button class="sleep-chip" data-sleep-sound="rain">🌧️ 微雨</button>
+            <button class="sleep-chip" data-sleep-sound="wind">🍃 微風</button>
+            <button class="sleep-chip" data-sleep-sound="bowl">🎐 頌缽</button>
+            <button class="sleep-chip" data-sleep-sound="off">🔇 靜音</button>
+          </div>
+          <div class="sleep-slider-row">
+            <span>音量</span>
+            <input type="range" id="sleep-volume-slider" min="0" max="100" value="35" />
+          </div>
+        </div>
+
+        <div class="sleep-control-card">
+          <h4>⏳ 定時柔和關閉背景音</h4>
+          <div class="sleep-chip-row" id="sleep-timer-chips">
+            <button class="sleep-chip" data-sleep-min="15">15 分鐘</button>
+            <button class="sleep-chip" data-sleep-min="30">30 分鐘</button>
+            <button class="sleep-chip" data-sleep-min="45">45 分鐘</button>
+            <button class="sleep-chip" data-sleep-min="60">60 分鐘</button>
+            <button class="sleep-chip active" data-sleep-min="0">不關閉</button>
+          </div>
+          <div class="sleep-slider-row">
+            <span>護眼微光亮度</span>
+            <input type="range" id="sleep-brightness-slider" min="25" max="100" value="85" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Draggable Interactive Onboarding Tour Floating Card -->
+  <aside class="tour-backdrop hidden" id="onboarding-tour" role="dialog" aria-modal="false" aria-labelledby="tour-title">
+    <div class="tour-card">
+      <div class="tour-drag-handle" id="tour-drag-handle" title="按住並拖曳，可把導覽卡片移到不擋住畫面的位置">
+        <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+        <span class="drag-hint-text">按住這裡可自由拖曳移動</span>
+        <div class="tour-top-right">
+          <span class="tour-step-counter" id="tour-step-counter">1 / 11</span>
+          <button class="icon-close-btn" id="tour-close-btn" aria-label="關閉新手導覽">✕</button>
+        </div>
+      </div>
+      <div class="tour-badge-row">
+        <span class="tour-badge" id="tour-badge">歡迎來到自然療癒之森</span>
+      </div>
+      <div class="tour-progress-track">
+        <div class="tour-progress-fill" id="tour-progress-fill"></div>
+      </div>
+      <h3 class="tour-title" id="tour-title"></h3>
+      <p class="tour-desc" id="tour-desc"></p>
+      <p class="tour-tip" id="tour-tip"></p>
+      <div class="tour-footer">
+        <button class="btn-text-sm" id="tour-skip-btn">略過導覽</button>
+        <div class="inline-btn-group">
+          <button class="btn-soft btn-sm" id="tour-prev-btn">← 上一步</button>
+          <button class="btn-primary btn-sm" id="tour-next-btn">下一步 →</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Google Export Center Modal (Calendar, Docs, Drive) -->
+  <div class="modal-backdrop hidden" id="google-export-modal" role="dialog" aria-modal="true" aria-labelledby="gexport-title">
+    <div class="modal-card gexport-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="chapter-tag">無須綁定帳號・零設定一鍵匯出</span>
+          <h3 id="gexport-title">☁️ 匯出到 Google 服務</h3>
+        </div>
+        <button class="icon-close-btn" id="close-gexport-modal" aria-label="關閉 Google 匯出視窗">✕</button>
+      </div>
+
+      <div class="gexport-grid">
+        <!-- 1. Google Calendar -->
+        <div class="gexport-section">
+          <div class="gexport-head">
+            <span class="gexport-icon">📅</span>
+            <div>
+              <h4>匯出到 Google 行事曆</h4>
+              <p class="muted-xs">把日記存成行事曆足跡，或建立每日 5 分鐘溫柔療癒提醒</p>
+            </div>
+          </div>
+          <div class="gexport-actions">
+            <button class="btn-primary btn-sm" id="gcal-export-selected-day">📅 將所選日期日記加入 Google 行事曆</button>
+            <div class="gcal-ritual-row">
+              <label for="gcal-ritual-time">每日提醒時間：</label>
+              <input type="time" id="gcal-ritual-time" class="soft-input gcal-time-input" value="21:30" />
+              <button class="btn-soft btn-sm" id="gcal-add-daily-ritual">加入每日重複提醒</button>
+            </div>
+            <button class="btn-soft btn-sm" id="gcal-download-ics">⬇ 下載整本日記行事曆檔（.ics，可批次匯入）</button>
+          </div>
+        </div>
+
+        <!-- 2. Google Docs -->
+        <div class="gexport-section">
+          <div class="gexport-head">
+            <span class="gexport-icon">📄</span>
+            <div>
+              <h4>匯出到 Google 文件</h4>
+              <p class="muted-xs">將整本日記本與心靈信箱轉成精美排版的 Google 文件</p>
+            </div>
+          </div>
+          <div class="gexport-actions">
+            <button class="btn-primary btn-sm" id="gdocs-copy-open-btn">📄 一鍵複製排版並開啟 Google 文件（docs.new）</button>
+            <button class="btn-soft btn-sm" id="gdocs-download-doc-btn">⬇ 下載 .doc 排版文件（上傳即可直接用 Google 文件編輯）</button>
+          </div>
+        </div>
+
+        <!-- 3. Google Drive -->
+        <div class="gexport-section">
+          <div class="gexport-head">
+            <span class="gexport-icon">☁️</span>
+            <div>
+              <h4>備份到 Google 雲端硬碟 ＆ 匯入還原</h4>
+              <p class="muted-xs">下載備份檔後直接拖曳至剛開啟的 Google 雲端硬碟，換電腦也能完整還原</p>
+            </div>
+          </div>
+          <div class="gexport-actions">
+            <div class="inline-btn-group">
+              <button class="btn-primary btn-sm" id="gdrive-backup-json-btn">☁️ 下載完整備份（.json）並開啟雲端硬碟</button>
+              <button class="btn-soft btn-sm" id="gdrive-backup-doc-btn">☁️ 下載日記（.doc）並開啟雲端硬碟</button>
+            </div>
+            <div class="restore-row">
+              <label class="btn-icon-soft restore-label" for="restore-backup-input">📥 從雲端備份檔還原日記（選擇 .json）</label>
+              <input type="file" id="restore-backup-input" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Reassurance Shield Modal -->
+  <div class="modal-backdrop hidden" id="privacy-shield-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-shield-title">
+    <div class="modal-card privacy-shield-card">
+      <div class="modal-header">
+        <div>
+          <span class="chapter-tag">安心傾訴保證</span>
+          <h3 id="privacy-shield-title">🔒 為什麼在這裡寫心情完全安全？</h3>
+        </div>
+        <button class="icon-close-btn" id="close-privacy-shield" aria-label="關閉隱私保證視窗">✕</button>
+      </div>
+      <div class="privacy-shield-list">
+        <div class="shield-item">
+          <span class="shield-ico">📱</span>
+          <div>
+            <strong>100% 僅存在你自己的裝置裡</strong>
+            <p>所有日記、心情天氣、三問照顧與給內在小孩的信，只儲存在你自己的手機或電腦瀏覽器本機空間，<strong>沒有資料庫、沒有登入帳號</strong>，連網站管理員與站方都完全看不到任何一個字。</p>
+          </div>
+        </div>
+        <div class="shield-item">
+          <span class="shield-ico">✈️</span>
+          <div>
+            <strong>斷網也能用，絕不偷偷上傳</strong>
+            <p>開啟後即使切到飛航模式或關掉網路，依然可以寫日記、做呼吸引導、聽自然背景音，你可以親自驗證資料完全不會傳出去。</p>
+          </div>
+        </div>
+        <div class="shield-item">
+          <span class="shield-ico">🕊️</span>
+          <div>
+            <strong>釋放信零留存，隨時可一鍵清空</strong>
+            <p>「釋放信」在完成動畫儀式後立即徹底消失不存檔；日記本也隨時支援一鍵清空，或由你親自匯出備份到你自己的 Google 雲端。</p>
+          </div>
+        </div>
+      </div>
+      <div class="action-row-end" style="margin-top: 16px;">
+        <a href="privacy.html" class="btn-soft btn-sm" style="text-decoration:none; margin-right: 8px;">完整隱私政策</a>
+        <button class="btn-primary btn-sm" id="confirm-privacy-shield">🌿 我放心了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read-Aloud Modal for Inner Child Letter -->
+  <div class="modal-backdrop hidden" id="read-aloud-modal" role="dialog" aria-modal="true" aria-labelledby="read-aloud-title">
+    <div class="modal-card read-aloud-card">
+      <div class="modal-header">
+        <h3 id="read-aloud-title">🌿 找個安靜的時刻，輕聲唸給自己聽</h3>
+        <button class="icon-close-btn" id="close-read-aloud" aria-label="關閉">✕</button>
+      </div>
+      <div class="read-aloud-body" id="read-aloud-content"></div>
+      <p class="read-aloud-footer">唸完之後，輕輕抱抱自己，對自己說：「你值得被愛。」</p>
+    </div>
+  </div>
+
+  <!-- Gentle Toast Notification -->
+  <div class="toast hidden" id="gentle-toast" role="status" aria-live="polite"></div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="行動版導覽">
+    <button class="mobile-nav-btn active" data-tab="home">
+      <span>🌿</span><small>安頓</small>
+    </button>
+    <button class="mobile-nav-btn" data-tab="breathe">
+      <span>🌬️</span><small>呼吸急救</small>
+    </button>
+    <button class="mobile-nav-btn" data-tab="letters">
+      <span>✉️</span><small>書寫</small>
+    </button>
+    <button class="mobile-nav-btn" data-tab="daily">
+      <span>🍵</span><small>日常</small>
+    </button>
+    <button class="mobile-nav-btn" data-tab="map">
+      <span>📓</span><small>日記地圖</small>
+    </button>
+  </nav>
+
+  <footer class="app-footer">
+    <p>靈感取材自天乙居士《自然療癒之書》｜所有紀錄僅保存在你的裝置本機，溫柔守護隱私｜<a href="privacy.html" class="footer-policy-link">隱私權政策與免責聲明</a></p>
+    <p class="footer-note">本程式為日常身心自我陪伴工具，非醫療器材，若長期處於嚴重情緒困擾或身心危機，請尋求專業心理諮商或醫療協助。</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="ritual.js"></script>
+  <script src="google_export.js"></script>
+  <script src="native_bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
