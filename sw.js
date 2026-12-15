@@ -3,7 +3,7 @@
    Network-first 策略：有網路永遠取最新版，離線時自動回退本機快取
    ========================================================== */
 
-const CACHE_NAME = 'natural-healing-sanctuary-v2';
+const CACHE_NAME = 'natural-healing-sanctuary-v3';
 const CORE_ASSETS = [
   './',
   './index.html',

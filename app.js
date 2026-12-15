@@ -23,6 +23,7 @@
     soundPrefs: {
       mode: 'auto',
       preset: 'rain',
+      presets: ['rain'],
       interval: 120,
       volume: 45,
       muted: false
@@ -30,16 +31,21 @@
   };
 
   let state = loadState();
-  let selectedMood = null;
+  let selectedMoodIds = new Set();
+  let lastSelectedMood = null;
   let currentPermissionIdx = 0;
 
   // Diary & Calendar state
-  let currentJournalFilter = 'day';
+  let journalScope = 'day'; // 'day' | 'all'
+  let selectedJournalCats = new Set(); // multi-select category filters
   let selectedDateKey = getTodayDateKey();
   let calYear = new Date().getFullYear();
   let calMonth = new Date().getMonth(); // 0-11
-  let selectedDiaryMood = DATA.MOODS[0];
+  let selectedDiaryMoodIds = new Set([DATA.MOODS[0].id]);
   let diaryPromptIdx = 0;
+
+  // Body scan feelings memory per zone (multi-select)
+  const zoneFeelingsMap = {};
 
   // Breathing engine state
   let currentBreathMode = '426';
@@ -296,6 +302,12 @@
       wind: '山谷微風',
       bowl: '暖心頌缽'
     };
+    const presetShort = {
+      rain: '微雨',
+      ocean: '海浪',
+      wind: '微風',
+      bowl: '頌缽'
+    };
 
     // Restore saved sound preferences & volume
     const savedVol = typeof state.soundPrefs.volume === 'number' ? state.soundPrefs.volume : 45;
@@ -304,32 +316,41 @@
     intervalSelect.value = String(state.soundPrefs.interval || 120);
     window.NatureAudio.setAutoInterval(state.soundPrefs.interval || 120);
 
+    function formatPresetsLabel(presets, mode) {
+      if (!presets || !presets.length) return '音景';
+      if (presets.length === 1) {
+        return mode === 'auto' ? `自動・${presetShort[presets[0]]}` : presetNames[presets[0]];
+      }
+      if (presets.length === 2) {
+        return `${presetShort[presets[0]]}＋${presetShort[presets[1]]}`;
+      }
+      return `${presets.length}種混音`;
+    }
+
     function syncSleepSoundChips(s) {
+      const activeList = s.presets || [];
       document.querySelectorAll('#sleep-sound-chips .sleep-chip').forEach((chip) => {
         const key = chip.dataset.sleepSound;
         let isActive = false;
         if (!s.isPlaying && key === 'off') isActive = true;
         else if (s.isPlaying && s.mode === 'auto' && key === 'auto') isActive = true;
-        else if (s.isPlaying && s.mode === 'manual' && key === s.preset) isActive = true;
+        else if (s.isPlaying && s.mode === 'manual' && activeList.includes(key)) isActive = true;
         chip.classList.toggle('active', isActive);
       });
     }
 
     function refreshAudioUI(audioState) {
       const s = audioState || window.NatureAudio.getState();
+      const activeList = s.presets || [];
       const activeMode = s.isPlaying ? s.mode : state.soundPrefs.mode;
 
       dot.classList.toggle('playing', s.isPlaying);
-      if (s.isPlaying && s.preset) {
-        if (s.waitingForGesture) {
-          label.textContent = `點擊喚醒・${presetNames[s.preset]}`;
-        } else {
-          label.textContent = s.mode === 'auto'
-            ? `自動・${presetNames[s.preset]}`
-            : presetNames[s.preset];
-        }
+      if (s.isPlaying && activeList.length) {
+        label.textContent = s.waitingForGesture
+          ? `點擊喚醒・${presetShort[activeList[0]]}`
+          : formatPresetsLabel(activeList, s.mode);
       } else {
-        label.textContent = '自然音景';
+        label.textContent = '音景';
       }
 
       modeAutoBtn.classList.toggle('active', activeMode === 'auto');
@@ -337,30 +358,30 @@
       autoBar.classList.toggle('hidden', activeMode !== 'auto');
 
       document.querySelectorAll('.sound-card').forEach((card) => {
-        card.classList.toggle('active', card.dataset.sound === s.preset);
+        card.classList.toggle('active', activeList.includes(card.dataset.sound));
       });
 
-      if (s.isPlaying && s.preset) {
+      if (s.isPlaying && activeList.length) {
         const mins = Math.round(s.autoIntervalSec / 60);
+        const mixText = activeList.map((p) => presetNames[p]).join(' ＋ ');
         if (s.waitingForGesture) {
-          statusHint.textContent = `🌿 已就緒「${presetNames[s.preset]}」，因瀏覽器自動播放規範，點擊畫面任一處即可立刻柔和響起！`;
+          statusHint.textContent = `🌿 點擊畫面任一處即可喚醒「${mixText}」`;
         } else {
           statusHint.textContent = s.mode === 'auto'
-            ? `✨ 自動流轉中：目前播放「${presetNames[s.preset]}」，每 ${mins} 分鐘將柔和淡入下一個自然音景。`
-            : `🎧 自選固定中：持續播放「${presetNames[s.preset]}」，隨時可改選其他背景音或切回自動流轉。`;
+            ? `✨ 自動流轉：${mixText}（每 ${mins} 分鐘切換）`
+            : `🎧 混音中：${mixText}（可再點選疊加或取消）`;
         }
       } else {
-        statusHint.textContent = activeMode === 'auto'
-          ? '點選下方任一音景或「自動流轉變換」，即可啟動柔和輪播。'
-          : '點選下方最喜歡的自然背景音，即可固定循環陪伴你。';
+        statusHint.textContent = '點選下方音景可自由複選混音';
       }
 
       syncSleepSoundChips(s);
     }
 
     window.NatureAudio.onChange((audioState) => {
-      if (audioState.preset) {
-        state.soundPrefs.preset = audioState.preset;
+      if (audioState.presets && audioState.presets.length) {
+        state.soundPrefs.presets = audioState.presets;
+        state.soundPrefs.preset = audioState.presets[0];
       }
       refreshAudioUI(audioState);
     });
@@ -391,19 +412,14 @@
       window.NatureAudio.setAutoInterval(Number(intervalSelect.value));
       window.NatureAudio.setMode('auto');
       const cur = window.NatureAudio.getCurrentPreset();
-      showToast(`✨ 已開啟自動流轉背景音（目前：${presetNames[cur] || '森林微雨'}）`);
+      showToast(`✨ 自動流轉中（${presetNames[cur] || '森林微雨'}）`);
     });
 
     modeManualBtn.addEventListener('click', () => {
       state.soundPrefs.mode = 'manual';
       saveState();
       window.NatureAudio.setMode('manual');
-      const cur = window.NatureAudio.getCurrentPreset();
-      if (cur) {
-        showToast(`🎧 已固定目前音景「${presetNames[cur]}」`);
-      } else {
-        showToast('🎧 已切為自選模式，請點選喜歡的背景音');
-      }
+      showToast('🎧 複選混音模式：可同時點選多種自然音');
     });
 
     intervalSelect.addEventListener('change', () => {
@@ -411,7 +427,7 @@
       state.soundPrefs.interval = sec;
       saveState();
       window.NatureAudio.setAutoInterval(sec);
-      showToast(`已調整為每 ${Math.round(sec / 60)} 分鐘柔和變換音景`);
+      showToast(`每 ${Math.round(sec / 60)} 分鐘柔和切換`);
     });
 
     nextBtn.addEventListener('click', () => {
@@ -420,27 +436,26 @@
       saveState();
       window.NatureAudio.nextPreset(true);
       const cur = window.NatureAudio.getCurrentPreset();
-      showToast(`🌿 已柔和切換為「${presetNames[cur]}」`);
+      showToast(`🌿 切換為「${presetNames[cur]}」`);
     });
 
+    // Multi-select sound cards!
     document.querySelectorAll('.sound-card').forEach((card) => {
       card.addEventListener('click', () => {
         const preset = card.dataset.sound;
-        const current = window.NatureAudio.getCurrentPreset();
-        const curState = window.NatureAudio.getState();
-
-        if (current === preset && curState.mode === 'manual') {
-          state.soundPrefs.muted = true;
-          saveState();
-          window.NatureAudio.stopAmbient();
-          showToast('已輕輕關閉自然音景');
+        const added = window.NatureAudio.togglePreset(preset);
+        const activeList = window.NatureAudio.getActivePresets();
+        state.soundPrefs.mode = 'manual';
+        state.soundPrefs.presets = activeList;
+        state.soundPrefs.preset = activeList[0] || 'rain';
+        state.soundPrefs.muted = activeList.length === 0;
+        saveState();
+        if (activeList.length === 0) {
+          showToast('🔇 已靜音');
+        } else if (added) {
+          showToast(`🎧 已加入「${presetNames[preset]}」${activeList.length > 1 ? `（共 ${activeList.length} 種混音）` : ''}`);
         } else {
-          state.soundPrefs.mode = 'manual';
-          state.soundPrefs.preset = preset;
-          state.soundPrefs.muted = false;
-          saveState();
-          window.NatureAudio.startPreset(preset, false);
-          showToast(`🎧 已自選固定播放「${presetNames[preset]}」`);
+          showToast(`已移出「${presetNames[preset]}」`);
         }
       });
     });
@@ -449,7 +464,7 @@
       state.soundPrefs.muted = true;
       saveState();
       window.NatureAudio.stopAmbient();
-      showToast('已靜音');
+      showToast('🔇 已靜音');
     });
 
     function applyVolumeInput(val) {
@@ -459,7 +474,10 @@
       window.NatureAudio.setVolume(v / 100);
       if (v > 0 && !window.NatureAudio.getCurrentPreset()) {
         state.soundPrefs.muted = false;
-        window.NatureAudio.autoStartOnLoad(state.soundPrefs.mode || 'auto', state.soundPrefs.preset || 'rain');
+        window.NatureAudio.autoStartOnLoad(
+          state.soundPrefs.mode || 'auto',
+          state.soundPrefs.presets || [state.soundPrefs.preset || 'rain']
+        );
       }
       saveState();
     }
@@ -471,18 +489,18 @@
 
     document.getElementById('bedtime-sound-btn').addEventListener('click', () => {
       state.soundPrefs.mode = 'manual';
+      state.soundPrefs.presets = ['ocean'];
       state.soundPrefs.preset = 'ocean';
       state.soundPrefs.muted = false;
       saveState();
       window.NatureAudio.startPreset('ocean', false);
-      showToast('🌊 已開啟「晨曦海浪」陪伴入眠');
+      showToast('🌊 已開啟晨曦海浪');
     });
 
-    // Auto-play ambient soundscape automatically on open (unless user explicitly muted)
     if (!state.soundPrefs.muted) {
       window.NatureAudio.autoStartOnLoad(
         state.soundPrefs.mode || 'auto',
-        state.soundPrefs.preset || 'rain'
+        state.soundPrefs.presets || [state.soundPrefs.preset || 'rain']
       );
     }
 
@@ -848,15 +866,22 @@
       chip.addEventListener('click', () => {
         const key = chip.dataset.sleepSound;
         if (key === 'off') {
+          state.soundPrefs.muted = true;
+          saveState();
           window.NatureAudio.stopAmbient(1.2);
         } else if (key === 'auto') {
           state.soundPrefs.mode = 'auto';
+          state.soundPrefs.muted = false;
           saveState();
           window.NatureAudio.startAutoCycle('ocean');
         } else {
+          // Multi-select mix in Sleep Mode!
+          window.NatureAudio.togglePreset(key);
+          const activeList = window.NatureAudio.getActivePresets();
           state.soundPrefs.mode = 'manual';
+          state.soundPrefs.presets = activeList;
+          state.soundPrefs.muted = activeList.length === 0;
           saveState();
-          window.NatureAudio.startPreset(key, false);
         }
       });
     });
@@ -881,7 +906,7 @@
     });
   }
 
-  // ---------------- Home: Mood Weather Check-in ----------------
+  // ---------------- Home: Multi-Select Mood Weather Check-in ----------------
   function initMoodCheckin() {
     const grid = document.getElementById('mood-selector');
     const responseBox = document.getElementById('mood-response-box');
@@ -897,19 +922,44 @@
       </button>
     `).join('');
 
+    function updateMoodResponse() {
+      const activeMoods = DATA.MOODS.filter((m) => selectedMoodIds.has(m.id));
+      grid.querySelectorAll('.mood-btn').forEach((b) => {
+        b.classList.toggle('selected', selectedMoodIds.has(b.dataset.mood));
+      });
+
+      if (!activeMoods.length) {
+        responseBox.classList.add('hidden');
+        return;
+      }
+
+      const primary = (lastSelectedMood && selectedMoodIds.has(lastSelectedMood.id))
+        ? lastSelectedMood
+        : activeMoods[activeMoods.length - 1];
+
+      if (activeMoods.length === 1) {
+        document.getElementById('mood-naming-sentence').textContent = `「${primary.naming}」`;
+        document.getElementById('mood-empathy-text').textContent = primary.empathy;
+      } else {
+        const names = activeMoods.map((m) => `${m.emoji}${m.name}`).join('・');
+        document.getElementById('mood-naming-sentence').textContent = `「我看見此刻交織著 ${names}，允許這些感受存在。」`;
+        document.getElementById('mood-empathy-text').textContent = primary.empathy;
+      }
+      startBtn.textContent = primary.practiceLabel;
+      responseBox.classList.remove('hidden');
+    }
+
     grid.querySelectorAll('.mood-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mood = DATA.MOODS.find((m) => m.id === btn.dataset.mood);
         if (!mood) return;
-        selectedMood = mood;
-
-        grid.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('selected'));
-        btn.classList.add('selected');
-
-        document.getElementById('mood-naming-sentence').textContent = `「${mood.naming}」`;
-        document.getElementById('mood-empathy-text').textContent = mood.empathy;
-        startBtn.textContent = mood.practiceLabel;
-        responseBox.classList.remove('hidden');
+        if (selectedMoodIds.has(mood.id)) {
+          selectedMoodIds.delete(mood.id);
+        } else {
+          selectedMoodIds.add(mood.id);
+          lastSelectedMood = mood;
+        }
+        updateMoodResponse();
       });
     });
 
@@ -918,17 +968,24 @@
     });
 
     startBtn.addEventListener('click', () => {
-      if (selectedMood) handleJump(selectedMood.jump);
+      const activeMoods = DATA.MOODS.filter((m) => selectedMoodIds.has(m.id));
+      const primary = (lastSelectedMood && selectedMoodIds.has(lastSelectedMood.id))
+        ? lastSelectedMood
+        : activeMoods[0];
+      if (primary) handleJump(primary.jump);
     });
 
     saveBtn.addEventListener('click', () => {
-      if (!selectedMood) return;
+      const activeMoods = DATA.MOODS.filter((m) => selectedMoodIds.has(m.id));
+      if (!activeMoods.length) return;
+      const titleCombo = activeMoods.map((m) => `${m.emoji}${m.name}`).join('・');
+      const bodyLines = activeMoods.map((m) => `• ${m.naming}`).join('\n');
       addJournalEntry(
         'mood',
-        `${selectedMood.emoji} ${selectedMood.name}（${slider.value}/10）`,
-        `${selectedMood.naming}\n${selectedMood.empathy}`
+        `${titleCombo}（${slider.value}/10）`,
+        bodyLines
       );
-      showToast('📓 已收進今日日記');
+      showToast('📓 已將複選心情收進今日日記');
     });
   }
 
@@ -1494,7 +1551,10 @@
       document.getElementById('bs-next-btn').textContent =
         currentBodyZoneIdx === zones.length - 1 ? '✨ 完成掃描' : '下一個部位 →';
 
-      document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((t) => t.classList.remove('active'));
+      const zoneFeelSet = zoneFeelingsMap[currentBodyZoneIdx] || new Set();
+      document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((t) => {
+        t.classList.toggle('active', zoneFeelSet.has(t.dataset.feel));
+      });
     }
 
     svgHotspots.forEach((hs) => {
@@ -1505,11 +1565,20 @@
       });
     });
 
+    // Multi-select sensations per body zone
     document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((tag) => {
       tag.addEventListener('click', () => {
-        document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((t) => t.classList.remove('active'));
-        tag.classList.add('active');
-        showToast(`已看見這裡的「${tag.dataset.feel}」`);
+        if (!zoneFeelingsMap[currentBodyZoneIdx]) {
+          zoneFeelingsMap[currentBodyZoneIdx] = new Set();
+        }
+        const set = zoneFeelingsMap[currentBodyZoneIdx];
+        const feel = tag.dataset.feel;
+        if (set.has(feel)) set.delete(feel);
+        else set.add(feel);
+        tag.classList.toggle('active', set.has(feel));
+        if (set.size > 0) {
+          showToast(`已看見這裡：${Array.from(set).join('・')}`);
+        }
       });
     });
 
@@ -1567,24 +1636,47 @@
     }
     renderStress();
 
-    // Gentle Boundaries & I-Message Builder
+    // Gentle Boundaries & I-Message Builder (Multi-select scenarios!)
     const pillWrap = document.getElementById('boundary-scenario-pills');
-    function selectScenario(id) {
-      const sc = DATA.BOUNDARY_SCENARIOS.find((x) => x.id === id) || DATA.BOUNDARY_SCENARIOS[0];
+    const examplesWrap = document.getElementById('boundary-examples-wrap');
+    const selectedBoundaryIds = new Set([DATA.BOUNDARY_SCENARIOS[0].id]);
+
+    function renderBoundaryScenarios() {
       pillWrap.querySelectorAll('.filter-chip').forEach((c) => {
-        c.classList.toggle('active', c.dataset.sc === sc.id);
+        c.classList.toggle('active', selectedBoundaryIds.has(c.dataset.sc));
       });
-      document.getElementById('boundary-old-example').textContent = sc.oldText;
-      document.getElementById('boundary-new-example').textContent = sc.newText;
+      const chosen = DATA.BOUNDARY_SCENARIOS.filter((s) => selectedBoundaryIds.has(s.id));
+      examplesWrap.innerHTML = chosen.length
+        ? chosen.map((sc) => `
+            <div class="boundary-transform-grid">
+              <div class="transform-card old">
+                <span class="t-label">😣 ${escapeHTML(sc.label)}（壓抑／指責）</span>
+                <p>${escapeHTML(sc.oldText)}</p>
+              </div>
+              <div class="transform-card new">
+                <span class="t-label">🌿 ${escapeHTML(sc.label)}（溫柔堅定）</span>
+                <p>${escapeHTML(sc.newText)}</p>
+              </div>
+            </div>
+          `).join('')
+        : '<p class="muted-xs">點選上方任一或多個情境檢視範例</p>';
     }
 
     pillWrap.innerHTML = DATA.BOUNDARY_SCENARIOS.map((sc) => `
       <button class="filter-chip" data-sc="${sc.id}">${sc.label}</button>
     `).join('');
     pillWrap.querySelectorAll('.filter-chip').forEach((btn) => {
-      btn.addEventListener('click', () => selectScenario(btn.dataset.sc));
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.sc;
+        if (selectedBoundaryIds.has(id)) {
+          if (selectedBoundaryIds.size > 1) selectedBoundaryIds.delete(id);
+        } else {
+          selectedBoundaryIds.add(id);
+        }
+        renderBoundaryScenarios();
+      });
     });
-    selectScenario(DATA.BOUNDARY_SCENARIOS[0].id);
+    renderBoundaryScenarios();
 
     const wIn = document.getElementById('imsg-when');
     const fIn = document.getElementById('imsg-feel');
@@ -1776,7 +1868,7 @@
     grid.querySelectorAll('.cal-day-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedDateKey = btn.dataset.calDate;
-        currentJournalFilter = 'day';
+        journalScope = 'day';
         updateDiaryDateHeading();
         updateFilterChipUI();
         renderDiaryCalendar();
@@ -1791,15 +1883,20 @@
     const listHeading = document.getElementById('diary-list-heading');
     if (titleEl) titleEl.textContent = `${pretty} 療癒日記`;
     if (listHeading) {
-      listHeading.textContent = currentJournalFilter === 'day'
-        ? `${pretty} 的陪伴足跡`
-        : '所有歷史療癒日記與足跡';
+      listHeading.textContent = journalScope === 'day'
+        ? `${pretty} 足跡`
+        : '全部歷史足跡';
     }
   }
 
   function updateFilterChipUI() {
     document.querySelectorAll('#journal-filter-row .filter-chip').forEach((c) => {
-      c.classList.toggle('active', c.dataset.filter === currentJournalFilter);
+      const f = c.dataset.filter;
+      if (f === 'day' || f === 'all') {
+        c.classList.toggle('active', journalScope === f);
+      } else {
+        c.classList.toggle('active', selectedJournalCats.has(f));
+      }
     });
   }
 
@@ -1808,16 +1905,17 @@
     if (!timeline) return;
 
     let items = state.journal;
-    if (currentJournalFilter === 'day') {
-      items = state.journal.filter((j) => (j.dateKey || toDateKey(j.date)) === selectedDateKey);
-    } else if (currentJournalFilter !== 'all') {
-      items = state.journal.filter((j) => j.type === currentJournalFilter);
+    if (journalScope === 'day') {
+      items = items.filter((j) => (j.dateKey || toDateKey(j.date)) === selectedDateKey);
+    }
+    if (selectedJournalCats.size > 0) {
+      items = items.filter((j) => selectedJournalCats.has(j.type));
     }
 
     if (!items.length) {
-      timeline.innerHTML = currentJournalFilter === 'day'
-        ? `<div class="archive-item muted-sm">${formatDateKeyPretty(selectedDateKey)} 還沒有留下文字。隨時在上方寫幾句話陪陪這一天吧 🌿</div>`
-        : '<div class="archive-item muted-sm">這個分類還沒有紀錄。隨時寫一篇日記，或從首頁記下此刻的心情天氣吧。</div>';
+      timeline.innerHTML = journalScope === 'day'
+        ? `<div class="archive-item muted-sm">${formatDateKeyPretty(selectedDateKey)} 還沒有符合篩選的紀錄 🌿</div>`
+        : '<div class="archive-item muted-sm">目前還沒有符合篩選的紀錄 🌿</div>';
       return;
     }
 
@@ -1849,18 +1947,24 @@
     const titleInput = document.getElementById('diary-title-input');
     const contentInput = document.getElementById('diary-content-input');
 
-    // Render diary mood chips
-    moodPicker.innerHTML = DATA.MOODS.map((m, idx) => `
-      <button class="diary-mood-chip ${idx === 0 ? 'active' : ''}" data-dmood="${m.id}">
+    // Render multi-select diary mood chips
+    moodPicker.innerHTML = DATA.MOODS.map((m) => `
+      <button class="diary-mood-chip ${selectedDiaryMoodIds.has(m.id) ? 'active' : ''}" data-dmood="${m.id}">
         ${m.emoji} ${m.name}
       </button>
     `).join('');
 
     moodPicker.querySelectorAll('.diary-mood-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        selectedDiaryMood = DATA.MOODS.find((m) => m.id === chip.dataset.dmood) || DATA.MOODS[0];
-        moodPicker.querySelectorAll('.diary-mood-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
+        const id = chip.dataset.dmood;
+        if (selectedDiaryMoodIds.has(id)) {
+          if (selectedDiaryMoodIds.size > 1) selectedDiaryMoodIds.delete(id);
+        } else {
+          selectedDiaryMoodIds.add(id);
+        }
+        moodPicker.querySelectorAll('.diary-mood-chip').forEach((c) => {
+          c.classList.toggle('active', selectedDiaryMoodIds.has(c.dataset.dmood));
+        });
       });
     });
 
@@ -1873,24 +1977,27 @@
       contentInput.focus();
     });
 
-    // Save daily diary entry
+    // Save daily diary entry (with all multi-selected moods!)
     document.getElementById('save-diary-btn').addEventListener('click', () => {
       const rawBody = contentInput.value.trim();
       const rawTitle = titleInput.value.trim();
       if (!rawBody && !rawTitle) {
-        showToast('可以先隨手寫下一兩句今天的心情或感受喔');
+        showToast('先寫下一兩句今日心情吧');
         contentInput.focus();
         return;
       }
+      const chosenMoods = DATA.MOODS.filter((m) => selectedDiaryMoodIds.has(m.id));
+      const emojis = chosenMoods.map((m) => m.emoji).join('');
+      const names = chosenMoods.map((m) => m.name).join('・');
       const badgeTitle = rawTitle
-        ? `📓 ${selectedDiaryMood.emoji} ${rawTitle}`
-        : `📓 ${selectedDiaryMood.emoji} ${selectedDiaryMood.name}・每日療癒日記`;
-      const bodyText = rawBody || `今天的心情像「${selectedDiaryMood.name}」，我願意溫柔陪伴這樣的自己。`;
+        ? `📓 ${emojis} ${rawTitle}`
+        : `📓 ${emojis} ${names}`;
+      const bodyText = rawBody || `今日心情：${names}`;
 
       addJournalEntry('diary', badgeTitle, bodyText, selectedDateKey);
       titleInput.value = '';
       contentInput.value = '';
-      showToast(`📓 已存入 ${formatDateKeyPretty(selectedDateKey)} 的療癒日記本`);
+      showToast(`📓 已存入 ${formatDateKeyPretty(selectedDateKey)} 日記`);
     });
 
     // Calendar month controls
@@ -1917,17 +2024,23 @@
       calYear = now.getFullYear();
       calMonth = now.getMonth();
       selectedDateKey = getTodayDateKey();
-      currentJournalFilter = 'day';
+      journalScope = 'day';
       updateDiaryDateHeading();
       updateFilterChipUI();
       renderDiaryCalendar();
       renderJournal();
     });
 
-    // Filter chips
+    // Multi-select filter chips (scope: day/all + multi-select categories)
     document.querySelectorAll('#journal-filter-row .filter-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        currentJournalFilter = chip.dataset.filter;
+        const f = chip.dataset.filter;
+        if (f === 'day' || f === 'all') {
+          journalScope = f;
+        } else {
+          if (selectedJournalCats.has(f)) selectedJournalCats.delete(f);
+          else selectedJournalCats.add(f);
+        }
         updateDiaryDateHeading();
         updateFilterChipUI();
         renderJournal();

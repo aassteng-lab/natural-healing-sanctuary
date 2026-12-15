@@ -1,22 +1,20 @@
 /* ==========================================================
    自然音景離線即時合成引擎 (audio.js)
-   - 開啟即自動播放（若瀏覽器阻擋自動播放，於首次互動立即無縫喚醒）
-   - 支援「自動流轉變換」平滑淡入淡出，與「自選固定音景」
-   - 支援即時調整音量大小並保持平滑無爆音
-   Presets: rain (森林微雨), ocean (晨曦海浪), wind (山谷微風), bowl (暖心頌缽)
+   - 開啟即自動播放（瀏覽器阻擋時於首次互動無縫喚醒）
+   - 支援「✨ 自動流轉變換」單曲柔和輪播
+   - 支援「🎧 自選複選混音」同時疊加多種自然音景（如微雨＋頌缽）
    ========================================================== */
 
 window.NatureAudio = (function () {
   const PRESET_ORDER = ['rain', 'ocean', 'wind', 'bowl'];
   let ctx = null;
   let masterGain = null;
-  let currentPreset = null;
-  let currentLayer = null;
+  let mixNormGain = null;
+  let layers = {}; // { [preset]: { gain, nodes, bowlInterval } }
   let volume = 0.45;
 
-  // Auto-cycle state
   let mode = 'auto'; // 'auto' | 'manual'
-  let autoIntervalSec = 120; // default 2 minutes
+  let autoIntervalSec = 120;
   let autoTimer = null;
   let onChangeCallback = null;
   let waitingForGesture = false;
@@ -26,14 +24,24 @@ window.NatureAudio = (function () {
     if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       ctx = new AudioCtx();
+      mixNormGain = ctx.createGain();
+      mixNormGain.gain.value = 1.0;
       masterGain = ctx.createGain();
       masterGain.gain.value = volume;
+      mixNormGain.connect(masterGain);
       masterGain.connect(ctx.destination);
     }
     if (ctx.state === 'suspended') {
       ctx.resume().catch(() => {});
     }
     return ctx;
+  }
+
+  function updateMixNormalization() {
+    if (!ctx || !mixNormGain) return;
+    const count = Object.keys(layers).length;
+    const norm = count <= 1 ? 1.0 : Math.max(0.45, 1 / Math.sqrt(count));
+    mixNormGain.gain.setTargetAtTime(norm, ctx.currentTime, 0.2);
   }
 
   function createNoiseBuffer(audioCtx, type) {
@@ -69,7 +77,7 @@ window.NatureAudio = (function () {
     return buffer;
   }
 
-  function fadeOutLayer(layer, fadeSec = 1.6) {
+  function fadeOutLayer(layer, fadeSec = 1.2) {
     if (!layer) return;
     if (layer.bowlInterval) {
       clearInterval(layer.bowlInterval);
@@ -134,13 +142,36 @@ window.NatureAudio = (function () {
     });
   }
 
+  function ensureRunningOrWait(audioCtx) {
+    if (audioCtx.state === 'suspended') {
+      waitingForGesture = true;
+      attachGestureUnlock();
+      audioCtx.resume().then(() => {
+        if (audioCtx.state === 'running') {
+          waitingForGesture = false;
+          detachGestureUnlock();
+          notifyChange();
+        }
+      }).catch(() => {});
+    } else {
+      waitingForGesture = false;
+      detachGestureUnlock();
+    }
+  }
+
+  function stopAllLayers(fadeSec = 0.8) {
+    Object.keys(layers).forEach((k) => {
+      fadeOutLayer(layers[k], fadeSec);
+    });
+    layers = {};
+    updateMixNormalization();
+  }
+
   function stopAmbient(fadeSec = 0.7) {
     clearAutoTimer();
     waitingForGesture = false;
     detachGestureUnlock();
-    fadeOutLayer(currentLayer, fadeSec);
-    currentLayer = null;
-    currentPreset = null;
+    stopAllLayers(fadeSec);
     notifyChange();
   }
 
@@ -149,8 +180,8 @@ window.NatureAudio = (function () {
     const presetGain = audioCtx.createGain();
     const now = audioCtx.currentTime;
     presetGain.gain.setValueAtTime(0.0001, now);
-    presetGain.gain.exponentialRampToValueAtTime(1.0, now + 1.8);
-    presetGain.connect(masterGain);
+    presetGain.gain.exponentialRampToValueAtTime(1.0, now + 1.5);
+    presetGain.connect(mixNormGain);
     nodes.push(presetGain);
 
     let bowlInterval = null;
@@ -264,10 +295,10 @@ window.NatureAudio = (function () {
         nodes.push(osc, g, lfo, lfoG);
       });
 
-      playChime(432, 0.14);
+      playChime(432, 0.13);
       bowlInterval = setInterval(() => {
-        if (currentPreset === 'bowl') {
-          playChime(432, 0.13);
+        if (layers.bowl) {
+          playChime(432, 0.12);
         }
       }, 9000);
     }
@@ -277,70 +308,102 @@ window.NatureAudio = (function () {
 
   function scheduleAutoCycle() {
     clearAutoTimer();
-    if (mode === 'auto' && currentPreset) {
+    if (mode === 'auto' && Object.keys(layers).length > 0) {
       autoTimer = setInterval(() => {
-        if (mode === 'auto' && currentPreset) {
+        if (mode === 'auto' && Object.keys(layers).length > 0) {
           nextPreset(true);
         }
       }, autoIntervalSec * 1000);
     }
   }
 
+  // Exclusive start (used by auto-cycle or bedtime shortcut)
   function startPreset(preset, keepCurrentMode = false) {
     const audioCtx = ensureContext();
     if (!keepCurrentMode) {
       mode = 'manual';
       clearAutoTimer();
     }
-    const prevLayer = currentLayer;
-    currentPreset = preset;
-    currentLayer = buildLayer(audioCtx, preset);
-    fadeOutLayer(prevLayer, 1.8);
+    const prevLayers = layers;
+    layers = {};
+    layers[preset] = buildLayer(audioCtx, preset);
+    Object.keys(prevLayers).forEach((k) => fadeOutLayer(prevLayers[k], 1.6));
+    updateMixNormalization();
 
     if (mode === 'auto') {
       scheduleAutoCycle();
     }
+    ensureRunningOrWait(audioCtx);
+    notifyChange();
+  }
 
-    if (audioCtx.state === 'suspended') {
-      waitingForGesture = true;
-      attachGestureUnlock();
-      audioCtx.resume().then(() => {
-        if (audioCtx.state === 'running') {
-          waitingForGesture = false;
-          detachGestureUnlock();
-          notifyChange();
-        }
-      }).catch(() => {});
-    } else {
-      waitingForGesture = false;
-      detachGestureUnlock();
+  // Multi-select toggle (mix multiple soundscapes simultaneously!)
+  function togglePreset(preset) {
+    const audioCtx = ensureContext();
+    mode = 'manual';
+    clearAutoTimer();
+
+    if (layers[preset]) {
+      fadeOutLayer(layers[preset], 0.9);
+      delete layers[preset];
+      updateMixNormalization();
+      if (Object.keys(layers).length === 0) {
+        waitingForGesture = false;
+        detachGestureUnlock();
+      }
+      notifyChange();
+      return false;
     }
+
+    layers[preset] = buildLayer(audioCtx, preset);
+    updateMixNormalization();
+    ensureRunningOrWait(audioCtx);
+    notifyChange();
+    return true;
+  }
+
+  function startPresets(presetList) {
+    const valid = (presetList || []).filter((p) => PRESET_ORDER.includes(p));
+    if (!valid.length) {
+      startAutoCycle(PRESET_ORDER[0]);
+      return;
+    }
+    const audioCtx = ensureContext();
+    mode = 'manual';
+    clearAutoTimer();
+    stopAllLayers(1.2);
+    valid.forEach((p) => {
+      layers[p] = buildLayer(audioCtx, p);
+    });
+    updateMixNormalization();
+    ensureRunningOrWait(audioCtx);
     notifyChange();
   }
 
   function startAutoCycle(initialPreset) {
     mode = 'auto';
-    const target = initialPreset || currentPreset || PRESET_ORDER[0];
+    const currentList = Object.keys(layers);
+    const target = initialPreset || currentList[0] || PRESET_ORDER[0];
     startPreset(target, true);
   }
 
-  function autoStartOnLoad(preferredMode = 'auto', preferredPreset = 'rain') {
-    if (preferredMode === 'manual' && PRESET_ORDER.includes(preferredPreset)) {
-      startPreset(preferredPreset, false);
+  function autoStartOnLoad(preferredMode = 'auto', preferredPresets = ['rain']) {
+    const list = Array.isArray(preferredPresets)
+      ? preferredPresets
+      : (preferredPresets ? [preferredPresets] : ['rain']);
+    if (preferredMode === 'manual' && list.length > 0) {
+      startPresets(list);
     } else {
-      startAutoCycle(PRESET_ORDER.includes(preferredPreset) ? preferredPreset : PRESET_ORDER[0]);
+      startAutoCycle(PRESET_ORDER.includes(list[0]) ? list[0] : PRESET_ORDER[0]);
     }
   }
 
   function setMode(newMode) {
     mode = newMode === 'auto' ? 'auto' : 'manual';
     if (mode === 'auto') {
-      if (currentPreset) {
-        scheduleAutoCycle();
-      } else {
-        startAutoCycle(PRESET_ORDER[0]);
-        return;
-      }
+      const activeList = Object.keys(layers);
+      startAutoCycle(activeList[0] || PRESET_ORDER[0]);
+      return;
     } else {
       clearAutoTimer();
     }
@@ -349,14 +412,15 @@ window.NatureAudio = (function () {
 
   function setAutoInterval(seconds) {
     autoIntervalSec = Math.max(20, Number(seconds) || 120);
-    if (mode === 'auto' && currentPreset) {
+    if (mode === 'auto' && Object.keys(layers).length > 0) {
       scheduleAutoCycle();
     }
     notifyChange();
   }
 
   function nextPreset(fromAuto = false) {
-    const idx = currentPreset ? PRESET_ORDER.indexOf(currentPreset) : -1;
+    const active = Object.keys(layers);
+    const idx = active.length ? PRESET_ORDER.indexOf(active[0]) : -1;
     const next = PRESET_ORDER[(idx + 1) % PRESET_ORDER.length];
     startPreset(next, fromAuto || mode === 'auto');
   }
@@ -407,13 +471,15 @@ window.NatureAudio = (function () {
   }
 
   function getState() {
+    const presets = Object.keys(layers);
     return {
-      preset: currentPreset,
+      presets,
+      preset: presets[0] || null,
       mode,
       autoIntervalSec,
       volume,
-      isPlaying: Boolean(currentPreset),
-      waitingForGesture: Boolean(currentPreset) && waitingForGesture
+      isPlaying: presets.length > 0,
+      waitingForGesture: presets.length > 0 && waitingForGesture
     };
   }
 
@@ -423,6 +489,8 @@ window.NatureAudio = (function () {
 
   return {
     startPreset,
+    startPresets,
+    togglePreset,
     startAutoCycle,
     autoStartOnLoad,
     stopAmbient,
@@ -433,7 +501,8 @@ window.NatureAudio = (function () {
     setVolume,
     getVolume,
     getState,
-    getCurrentPreset: () => currentPreset,
+    getCurrentPreset: () => Object.keys(layers)[0] || null,
+    getActivePresets: () => Object.keys(layers),
     onChange
   };
 })();

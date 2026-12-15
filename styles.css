@@ -2843,6 +2843,41 @@ body {
   margin: 0;
 }
 
+.multi-hint-pill {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--forest-main);
+  background: var(--bg-sage-soft);
+  border: 1px solid var(--border-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.bs-tag-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.boundary-examples-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sleep-multi-tag {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #B4C8BC;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  margin-left: 4px;
+}
+
 .permission-art {
   font-size: 2.2rem;
   line-height: 1;

@@ -80,13 +80,16 @@
   <!-- Ambient Soundscape Popover -->
   <aside class="sound-popover hidden" id="sound-popover" aria-label="自然環境音">
     <div class="sound-popover-header">
-      <h3>🌿 自然音景</h3>
+      <div class="visual-section-head" style="margin-bottom:0;">
+        <h3>🌿 自然音景</h3>
+        <span class="multi-hint-pill">可複選混音</span>
+      </div>
       <button class="icon-close-btn" id="close-sound-popover" aria-label="關閉">✕</button>
     </div>
 
     <div class="sound-mode-switch" role="group">
       <button class="sound-mode-btn active" id="sound-mode-auto" data-smode="auto">✨ 自動流轉</button>
-      <button class="sound-mode-btn" id="sound-mode-manual" data-smode="manual">🎧 固定自選</button>
+      <button class="sound-mode-btn" id="sound-mode-manual" data-smode="manual">🎧 複選混音</button>
     </div>
 
     <div class="sound-auto-bar" id="sound-auto-bar">
@@ -209,6 +212,7 @@
         <div class="visual-section-head">
           <span class="visual-sec-ico">🌤️</span>
           <h3>此刻心情天氣</h3>
+          <span class="multi-hint-pill">可複選</span>
         </div>
 
         <div class="mood-grid" id="mood-selector"></div>
@@ -559,6 +563,10 @@
               <span class="body-zone-badge" id="bs-badge">1 / 6</span>
               <h4 id="bs-title">頭頂與眉心</h4>
               <p class="bs-guide" id="bs-guide"></p>
+              <div class="bs-tag-header">
+                <span class="muted-xs">此刻感覺</span>
+                <span class="multi-hint-pill">可複選</span>
+              </div>
               <div class="bs-tag-group" id="bs-feel-tags">
                 <button class="bs-tag" data-feel="緊繃">😣 緊繃</button>
                 <button class="bs-tag" data-feel="疲憊">😮‍💨 疲憊</button>
@@ -621,18 +629,10 @@
           <div class="visual-section-head">
             <span class="visual-sec-ico">💬</span>
             <h3>溫柔「我」訊息練習</h3>
+            <span class="multi-hint-pill">可複選情境</span>
           </div>
           <div class="scenario-pills" id="boundary-scenario-pills"></div>
-          <div class="boundary-transform-grid">
-            <div class="transform-card old">
-              <span class="t-label">😣 壓抑／指責</span>
-              <p id="boundary-old-example"></p>
-            </div>
-            <div class="transform-card new">
-              <span class="t-label">🌿 溫柔而堅定</span>
-              <p id="boundary-new-example"></p>
-            </div>
-          </div>
+          <div id="boundary-examples-wrap" class="boundary-examples-stack"></div>
           <div class="form-stack" style="margin-top: 14px;">
             <div class="imsg-builder">
               <div class="imsg-row"><span>當</span><input type="text" id="imsg-when" class="soft-input" placeholder="發生某件事…" /></div>
@@ -731,6 +731,10 @@
                 </div>
               </div>
 
+              <div class="bs-tag-header" style="margin-bottom: 6px;">
+                <span class="muted-xs">今日心情</span>
+                <span class="multi-hint-pill">可複選</span>
+              </div>
               <div class="diary-mood-picker" id="diary-mood-picker" aria-label="心情"></div>
 
               <div class="form-stack">
@@ -824,7 +828,7 @@
 
       <div class="sleep-controls-grid">
         <div class="sleep-control-card">
-          <h4>🎧 助眠音景</h4>
+          <h4>🎧 助眠音景 <span class="sleep-multi-tag">可複選混音</span></h4>
           <div class="sleep-chip-row" id="sleep-sound-chips">
             <button class="sleep-chip" data-sleep-sound="auto">✨ 自動</button>
             <button class="sleep-chip" data-sleep-sound="ocean">🌊 海浪</button>
