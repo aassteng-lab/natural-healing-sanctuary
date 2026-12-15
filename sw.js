@@ -1,12 +1,13 @@
 /* ==========================================================
    自然療癒之森 — 離線快取 Service Worker (sw.js)
-   讓 App 在無網路環境也能完整開啟與使用
+   Network-first 策略：有網路永遠取最新版，離線時自動回退本機快取
    ========================================================== */
 
-const CACHE_NAME = 'natural-healing-sanctuary-v1';
+const CACHE_NAME = 'natural-healing-sanctuary-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './styles.css',
   './data.js',
   './audio.js',
@@ -14,8 +15,7 @@ const CORE_ASSETS = [
   './google_export.js',
   './native_bridge.js',
   './app.js',
-  './manifest.json',
-  './privacy.html'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,17 +40,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((resp) => {
-          if (resp && resp.status === 200) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return resp;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

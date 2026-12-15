@@ -2795,6 +2795,368 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Visual-First Upgrades ---------- */
+.hero-visual-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-visual-left {
+  flex: 1;
+  min-width: 260px;
+}
+
+.hero-forest-art {
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 8px 22px rgba(62, 107, 75, 0.1);
+  background: #FAF7F0;
+}
+
+.hero-forest-art svg {
+  display: block;
+}
+
+.forest-stage-2,
+.forest-stage-3,
+.forest-stage-4 {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.visual-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.visual-sec-ico {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.visual-section-head h3 {
+  margin: 0;
+}
+
+.permission-art {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.visual-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.visual-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px 10px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-soft);
+  background: linear-gradient(180deg, #FFFFFF, var(--bg-cream));
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+}
+
+.visual-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest-main);
+  background: var(--bg-sage-soft);
+  box-shadow: 0 8px 18px rgba(62, 107, 75, 0.12);
+}
+
+.visual-tile.vt-night {
+  background: linear-gradient(180deg, #24382F, #182720);
+  border-color: rgba(243, 226, 181, 0.25);
+  color: #F6E6BD;
+}
+
+.visual-tile.vt-night strong {
+  color: #F6E6BD;
+}
+
+.vt-emoji {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.visual-tile strong {
+  font-size: 0.88rem;
+  color: var(--forest-deep);
+}
+
+/* Visual Breathing Rhythm Pills */
+.breath-rhythm-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 auto 20px;
+}
+
+.rhythm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-sage-soft);
+  color: var(--forest-deep);
+  border: 1px solid var(--border-soft);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.rhythm-arrow {
+  color: var(--sage-muted);
+  font-size: 0.85rem;
+}
+
+/* Visual 5-4-3-2-1 Sense Grid */
+.grounding-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sense-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 10px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-cream);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+}
+
+.sense-tile:hover {
+  border-color: var(--forest-light);
+  transform: translateY(-2px);
+}
+
+.sense-tile.done {
+  background: var(--bg-sage-mid);
+  border-color: var(--forest-main);
+}
+
+.sense-big-ico {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.sense-count-badge {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.sense-short-label {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.sense-check-pill {
+  font-size: 0.72rem;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--forest-main);
+  border: 1px solid var(--border-soft);
+}
+
+.sense-tile.done .sense-check-pill {
+  background: var(--forest-main);
+  color: #FFFFFF;
+}
+
+/* Interactive Body Silhouette SVG Map */
+.body-scan-visual-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.body-map-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #FCFDFB;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 12px 10px;
+}
+
+.body-hotspot {
+  cursor: pointer;
+  outline: none;
+}
+
+.body-hotspot .hs-ring {
+  fill: rgba(200, 151, 71, 0.18);
+  stroke: rgba(62, 107, 75, 0.35);
+  stroke-width: 1.5;
+  transition: all 0.25s ease;
+}
+
+.body-hotspot .hs-dot {
+  fill: #FFFFFF;
+  stroke: var(--forest-main);
+  stroke-width: 2.5;
+  transition: all 0.25s ease;
+}
+
+.body-hotspot.scanned .hs-dot {
+  fill: var(--forest-main);
+}
+
+.body-hotspot.active .hs-ring {
+  fill: rgba(232, 190, 98, 0.42);
+  stroke: var(--amber-gold);
+  stroke-width: 2.2;
+}
+
+.body-hotspot.active .hs-dot {
+  fill: var(--amber-gold);
+  stroke: #FFFFFF;
+}
+
+.body-zones-mini {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.body-mini-chip {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-cream);
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.body-mini-chip.active {
+  background: var(--forest-main);
+  color: #FFFFFF;
+  border-color: var(--forest-main);
+}
+
+/* Stress Battery Gauge */
+.stress-battery-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.battery-shell {
+  flex: 1;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-warm);
+  border: 1.5px solid var(--border-strong);
+  padding: 2px;
+  overflow: hidden;
+}
+
+.battery-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #529969, #7BB689);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.stress-icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-cream);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.stress-icon-tile.checked {
+  border-color: var(--clay-warm);
+  background: #FDF3EE;
+}
+
+.stress-icon-tile input { display: none; }
+.stress-big-ico { font-size: 1.65rem; line-height: 1; }
+.stress-icon-tile strong { font-size: 0.84rem; color: var(--forest-deep); }
+
+/* Visual Tour Header */
+.tour-visual-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tour-big-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bg-sage-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+/* Privacy Visual 3-Icon Grid */
+.shield-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.shield-visual-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 16px 10px;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--border-soft);
+}
+
+.shield-big-ico { font-size: 1.9rem; line-height: 1; }
+.shield-visual-tile strong { font-size: 0.9rem; color: var(--forest-deep); }
+.shield-visual-tile span:last-child { font-size: 0.76rem; color: var(--ink-muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1160px) {
   .guide-label, .sleep-label { display: none; }
@@ -2807,6 +3169,11 @@ body {
 @media (max-width: 860px) {
   .desktop-nav { display: none; }
   .mobile-nav { display: flex; }
+  .hero-visual-card { flex-direction: column-reverse; text-align: center; }
+  .hero-badge-row, .hero-quick-stats { justify-content: center; }
+  .grounding-visual-grid { grid-template-columns: repeat(2, 1fr); }
+  .shield-visual-grid { grid-template-columns: 1fr; }
+  .body-scan-visual-layout,
   .two-col-grid,
   .boundary-transform-grid,
   .anxiety-columns,

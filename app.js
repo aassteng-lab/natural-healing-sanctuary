@@ -207,23 +207,34 @@
   // ---------------- Time-Based Warm Greeting ----------------
   function initGreeting() {
     const h = new Date().getHours();
-    let badge = '溫柔陪伴中';
-    let title = '你好，歡迎回到自己身邊';
+    let badge = '🌿 溫柔陪伴';
+    let title = '歡迎回到自己身邊';
     if (h >= 5 && h < 11) {
       badge = '☀️ 晨間自然醒';
-      title = '早安，做三次深長呼吸，迎接溫柔的一天';
+      title = '早安，深呼吸迎接今天';
     } else if (h >= 11 && h < 17) {
-      badge = '🍃 午後小憩時光';
-      title = '午安，忙碌之餘，記得給自己一點留白';
+      badge = '🍃 午後小憩';
+      title = '午安，給自己一點留白';
     } else if (h >= 17 && h < 22) {
-      badge = '🌇 黃昏歸位時刻';
-      title = '晚安，卸下白天的緊繃，慢慢回到自己身邊';
+      badge = '🌇 黃昏歸位';
+      title = '晚安，卸下白天的緊繃';
     } else {
-      badge = '🌙 深夜提燈陪伴';
-      title = '夜深了，謝謝你今天陪自己走到這裡';
+      badge = '🌙 深夜陪伴';
+      title = '夜深了，安心陪陪自己';
     }
     document.getElementById('greeting-time-badge').textContent = badge;
     document.getElementById('greeting-title').textContent = title;
+  }
+
+  function updateForestVisual(seeds) {
+    const svg = document.getElementById('forest-visual-svg');
+    if (!svg) return;
+    const s2 = svg.querySelector('.forest-stage-2');
+    const s3 = svg.querySelector('.forest-stage-3');
+    const s4 = svg.querySelector('.forest-stage-4');
+    if (s2) s2.setAttribute('opacity', seeds >= 3 ? '1' : seeds >= 1 ? '0.55' : '0.22');
+    if (s3) s3.setAttribute('opacity', seeds >= 15 ? '1' : seeds >= 8 ? '0.55' : '0.16');
+    if (s4) s4.setAttribute('opacity', seeds >= 30 ? '1' : seeds >= 15 ? '0.6' : '0.2');
   }
 
   function updateStatsUI() {
@@ -236,19 +247,21 @@
     document.getElementById('stat-forest-stage').textContent = stage.label;
     document.getElementById('stat-entries').textContent = entries;
     document.getElementById('stat-diary-days').textContent = uniqueDays > 0
-      ? `📓 已陪伴 ${uniqueDays} 天`
-      : '📓 寫下第一篇';
+      ? `📓 陪伴 ${uniqueDays} 天`
+      : '📓 寫第一篇';
 
     const pct = Math.round((seeds / 50) * 100);
-    document.getElementById('map-progress-text').textContent = `已點亮 ${seeds} / 50 顆微光`;
+    document.getElementById('map-progress-text').textContent = `${seeds} / 50 顆微光`;
     document.getElementById('map-forest-emoji').textContent = stage.emoji;
-    document.getElementById('map-forest-stage-desc').textContent = `目前森林階段：${stage.name}`;
+    document.getElementById('map-forest-stage-desc').textContent = stage.name;
     document.getElementById('map-progress-fill').style.width = `${pct}%`;
 
     const totalDaysEl = document.getElementById('diary-total-days');
     const totalNotesEl = document.getElementById('diary-total-notes');
     if (totalDaysEl) totalDaysEl.textContent = uniqueDays;
     if (totalNotesEl) totalNotesEl.textContent = entries;
+
+    updateForestVisual(seeds);
   }
 
   // ---------------- Ambient Soundscape Controller (Auto-play + Auto-cycle + Live Volume) ----------------
@@ -480,12 +493,12 @@
   function initOnboardingTour() {
     const tourEl = document.getElementById('onboarding-tour');
     const dragHandle = document.getElementById('tour-drag-handle');
+    const iconEl = document.getElementById('tour-big-icon');
     const badgeEl = document.getElementById('tour-badge');
     const counterEl = document.getElementById('tour-step-counter');
     const fillEl = document.getElementById('tour-progress-fill');
     const titleEl = document.getElementById('tour-title');
     const descEl = document.getElementById('tour-desc');
-    const tipEl = document.getElementById('tour-tip');
     const prevBtn = document.getElementById('tour-prev-btn');
     const nextBtn = document.getElementById('tour-next-btn');
     const skipBtn = document.getElementById('tour-skip-btn');
@@ -591,16 +604,16 @@
         if (!tourDraggedManually) tourEl.classList.remove('tour-left');
       }
 
+      if (iconEl) iconEl.textContent = step.icon || '🌿';
       badgeEl.textContent = step.badge;
       counterEl.textContent = `${tourIndex + 1} / ${steps.length}`;
       fillEl.style.width = `${Math.round(((tourIndex + 1) / steps.length) * 100)}%`;
       titleEl.textContent = step.title;
       descEl.textContent = step.desc;
-      tipEl.textContent = `💡 小提醒：${step.tip}`;
 
       prevBtn.disabled = tourIndex === 0;
       prevBtn.style.opacity = tourIndex === 0 ? '0.45' : '1';
-      nextBtn.textContent = tourIndex === steps.length - 1 ? '🌿 開始我的療癒旅程' : '下一步 →';
+      nextBtn.textContent = tourIndex === steps.length - 1 ? '🌿 開始使用' : '下一步 →';
 
       if (step.highlight) {
         const target = document.querySelector(step.highlight);
@@ -881,7 +894,6 @@
       <button class="mood-btn" data-mood="${m.id}">
         <span class="mood-emoji">${m.emoji}</span>
         <span class="mood-name">${m.name}</span>
-        <span class="mood-sub">${m.sub}</span>
       </button>
     `).join('');
 
@@ -896,7 +908,6 @@
 
         document.getElementById('mood-naming-sentence').textContent = `「${mood.naming}」`;
         document.getElementById('mood-empathy-text').textContent = mood.empathy;
-        document.getElementById('mood-signal-text').textContent = mood.signal;
         startBtn.textContent = mood.practiceLabel;
         responseBox.classList.remove('hidden');
       });
@@ -914,10 +925,10 @@
       if (!selectedMood) return;
       addJournalEntry(
         'mood',
-        `${selectedMood.emoji} 心情天氣：${selectedMood.name}（濃度 ${slider.value}/10）`,
-        `${selectedMood.naming}\n${selectedMood.signal}`
+        `${selectedMood.emoji} ${selectedMood.name}（${slider.value}/10）`,
+        `${selectedMood.naming}\n${selectedMood.empathy}`
       );
-      showToast('📓 已收進今日療癒日記本');
+      showToast('📓 已收進今日日記');
     });
   }
 
@@ -928,10 +939,11 @@
 
     function renderPermission() {
       const card = DATA.PERMISSION_CARDS[currentPermissionIdx];
+      const artEl = document.getElementById('permission-art');
+      if (artEl) artEl.textContent = card.icon || '🌿';
       document.getElementById('permission-kicker').textContent = card.kicker;
       document.getElementById('permission-quote').textContent = card.quote;
-      document.getElementById('permission-practice').textContent = card.practice;
-      document.getElementById('permission-ref').textContent = card.ref;
+      document.getElementById('permission-practice').textContent = `🌱 ${card.practice}`;
     }
 
     renderPermission();
@@ -956,13 +968,16 @@
     document.querySelectorAll('#breathing-mode-selector .mode-pill').forEach((p) => {
       p.classList.toggle('active', p.dataset.mode === modeKey);
     });
-    document.getElementById('breathing-mode-desc').textContent = mode.desc;
+    const descEl = document.getElementById('breathing-mode-desc');
+    descEl.innerHTML = (mode.rhythm || []).map((r, i) =>
+      `<span class="rhythm-chip">${r}</span>${i < mode.rhythm.length - 1 ? '<span class="rhythm-arrow">→</span>' : ''}`
+    ).join('');
     document.getElementById('breath-phase-label').textContent = '準備好了嗎';
-    document.getElementById('breath-countdown').textContent = mode.isCountdown ? `${mode.totalSeconds} 秒` : '輕按開始';
-    document.getElementById('breath-whisper').textContent = '「你安全了」、「你可以放鬆」、「你被支持著」';
+    document.getElementById('breath-countdown').textContent = mode.isCountdown ? `${mode.totalSeconds}s` : '▶';
+    document.getElementById('breath-whisper').textContent = '你安全了・可以放鬆';
     document.getElementById('breath-cycle-info').textContent = mode.isCountdown
-      ? `溫柔倒數 ${mode.totalSeconds} 秒陪伴練習`
-      : '已完成 0 個呼吸循環';
+      ? `${mode.totalSeconds} 秒倒數`
+      : '0 回合';
   }
 
   function applyOrbPhase(phase) {
@@ -1085,7 +1100,7 @@
     selectBreathMode('426');
   }
 
-  // ---------------- 5-4-3-2-1 Grounding ----------------
+  // ---------------- 5-4-3-2-1 Grounding (Visual Sense Cards) ----------------
   function initGrounding() {
     const container = document.getElementById('grounding-steps-container');
     const doneBanner = document.getElementById('grounding-done-banner');
@@ -1094,21 +1109,16 @@
       container.innerHTML = DATA.GROUNDING_54321.map((step) => {
         const isDone = groundingDone.has(step.num);
         return `
-          <div class="grounding-step ${isDone ? 'done' : ''}">
-            <div class="grounding-num">${step.num}</div>
-            <div class="grounding-body">
-              <h4>${step.sense}</h4>
-              <p>${step.hint}</p>
-              <input type="text" class="soft-input grounding-note" placeholder="也可以隨手記下一個你注意到的細節（選填）…" />
-            </div>
-            <button class="grounding-check-btn" data-gnum="${step.num}">
-              ${isDone ? '✓ 已感受' : '我注意到了'}
-            </button>
-          </div>
+          <button class="sense-tile ${isDone ? 'done' : ''}" data-gnum="${step.num}">
+            <span class="sense-big-ico">${step.icon}</span>
+            <span class="sense-count-badge">${step.num}</span>
+            <span class="sense-short-label">${step.label}</span>
+            <span class="sense-check-pill">${isDone ? '✓ 已感受' : '點亮'}</span>
+          </button>
         `;
       }).join('');
 
-      container.querySelectorAll('.grounding-check-btn').forEach((btn) => {
+      container.querySelectorAll('.sense-tile').forEach((btn) => {
         btn.addEventListener('click', () => {
           const num = Number(btn.dataset.gnum);
           if (groundingDone.has(num)) groundingDone.delete(num);
@@ -1117,6 +1127,7 @@
           if (groundingDone.size === 5) {
             doneBanner.classList.remove('hidden');
             window.NatureAudio.playChime(528, 0.14);
+            if (window.NativeBridge) window.NativeBridge.hapticSoftSuccess();
           } else {
             doneBanner.classList.add('hidden');
           }
@@ -1450,39 +1461,55 @@
       showToast('📓 已收進今日日記本');
     });
 
-    // Interactive Body Scan
+    // Interactive Body Scan with Clickable SVG Silhouette
     const zoneList = document.getElementById('body-zones-list');
+    const svgHotspots = document.querySelectorAll('#body-silhouette-svg .body-hotspot');
+
     function renderBodyScan() {
       const zones = DATA.BODY_SCAN_ZONES;
       zoneList.innerHTML = zones.map((z, idx) => `
-        <button class="body-zone-btn ${idx === currentBodyZoneIdx ? 'active' : ''} ${scannedZones.has(idx) ? 'scanned' : ''}" data-bz="${idx}">
-          <span>${z.title}</span>
+        <button class="body-mini-chip ${idx === currentBodyZoneIdx ? 'active' : ''}" data-bz="${idx}">
+          ${scannedZones.has(idx) ? '✓ ' : ''}${z.short}
         </button>
       `).join('');
 
-      zoneList.querySelectorAll('.body-zone-btn').forEach((btn) => {
+      zoneList.querySelectorAll('.body-mini-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
           currentBodyZoneIdx = Number(btn.dataset.bz);
           renderBodyScan();
         });
       });
 
+      svgHotspots.forEach((hs) => {
+        const idx = Number(hs.dataset.bz);
+        hs.classList.toggle('active', idx === currentBodyZoneIdx);
+        hs.classList.toggle('scanned', scannedZones.has(idx));
+      });
+
       const curr = zones[currentBodyZoneIdx];
-      document.getElementById('bs-badge').textContent = `部位 ${currentBodyZoneIdx + 1} / ${zones.length}`;
+      document.getElementById('bs-badge').textContent = `${currentBodyZoneIdx + 1} / ${zones.length}`;
       document.getElementById('bs-title').textContent = curr.title;
       document.getElementById('bs-guide').textContent = curr.guide;
       document.getElementById('bs-affirmation').textContent = curr.affirmation;
       document.getElementById('bs-next-btn').textContent =
-        currentBodyZoneIdx === zones.length - 1 ? '✨ 完成全身掃描，謝謝身體' : '溫柔鬆開，前往下一個部位 →';
+        currentBodyZoneIdx === zones.length - 1 ? '✨ 完成掃描' : '下一個部位 →';
 
       document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((t) => t.classList.remove('active'));
     }
+
+    svgHotspots.forEach((hs) => {
+      hs.addEventListener('click', () => {
+        currentBodyZoneIdx = Number(hs.dataset.bz);
+        if (window.NativeBridge) window.NativeBridge.hapticLight();
+        renderBodyScan();
+      });
+    });
 
     document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((tag) => {
       tag.addEventListener('click', () => {
         document.querySelectorAll('#bs-feel-tags .bs-tag').forEach((t) => t.classList.remove('active'));
         tag.classList.add('active');
-        showToast(`已溫柔看見這裡的「${tag.dataset.feel}」`);
+        showToast(`已看見這裡的「${tag.dataset.feel}」`);
       });
     });
 
@@ -1494,22 +1521,20 @@
       } else {
         renderBodyScan();
         window.NatureAudio.playChime(528, 0.14);
-        showToast('🌿 完成了全身掃描，謝謝你如此細膩地陪伴身體');
+        showToast('🌿 完成全身掃描，謝謝身體');
       }
     });
     renderBodyScan();
 
-    // Stress 5 Signs Check
+    // Stress Battery Gauge (Visual 5-Icon Check)
     const stressGrid = document.getElementById('stress-signs-grid');
     const checkedStress = new Set();
     function renderStress() {
       stressGrid.innerHTML = DATA.STRESS_SIGNS.map((s) => `
-        <label class="stress-card ${checkedStress.has(s.id) ? 'checked' : ''}">
+        <label class="stress-icon-tile ${checkedStress.has(s.id) ? 'checked' : ''}">
           <input type="checkbox" ${checkedStress.has(s.id) ? 'checked' : ''} data-stress="${s.id}" />
-          <div>
-            <strong>${s.title}</strong>
-            <p class="muted-xs">${s.desc}</p>
-          </div>
+          <span class="stress-big-ico">${s.icon}</span>
+          <strong>${s.title}</strong>
         </label>
       `).join('');
 
@@ -1522,14 +1547,23 @@
       });
 
       const count = checkedStress.size;
-      const fb = document.getElementById('stress-feedback-text');
-      if (count === 0) {
-        fb.textContent = '目前身心節奏看起來還算平穩，繼續保持你的日常減壓小儀式吧。';
-      } else if (count <= 2) {
-        fb.textContent = `身體亮起了 ${count} 盞溫柔小黃燈。今天試著「微調生活」：早睡 15 分鐘、減少一場不必要消耗，接受做到 70% 就很好。`;
-      } else {
-        fb.textContent = `身體正在認真對你說：「我快撐不住了」（已勾選 ${count} 項）。請暫停過度承擔，今天優先實踐「少一點」，先去「呼吸與急救」喘口氣吧。`;
+      const pct = Math.max(15, 100 - count * 18);
+      const fillEl = document.getElementById('stress-battery-fill');
+      const pctEl = document.getElementById('stress-battery-pct');
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+        fillEl.style.background = count >= 3
+          ? 'linear-gradient(90deg, #C9765B, #DF9C6E)'
+          : count >= 1
+            ? 'linear-gradient(90deg, #D5A34C, #E8C46F)'
+            : 'linear-gradient(90deg, #529969, #7BB689)';
       }
+      if (pctEl) pctEl.textContent = `電量 ${pct}%`;
+
+      const fb = document.getElementById('stress-feedback-text');
+      if (count === 0) fb.textContent = '🔋 身心電量充足，保持溫柔步調 🌿';
+      else if (count <= 2) fb.textContent = '🪫 略微耗電：今天做到 70% 就很棒，留 10 分鐘給自己。';
+      else fb.textContent = '🪫 低電量提醒：身體喊累了，先去「呼吸光圈」喘口氣吧 🫧';
     }
     renderStress();
 

@@ -9,256 +9,157 @@ window.HEALING_DATA = {
     {
       id: 'calm',
       emoji: '🌤️',
-      name: '平靜如晴',
-      sub: '此刻還算安穩',
-      naming: '我現在感到平靜，我願意好好品嚐這份微小的安穩。',
-      empathy: '平靜的日子，正是為內在打地基的好時光。你可以用幾分鐘感受五感，或寫下三件小確幸，讓這份溫度留在心裡。',
-      signal: '靈魂導航：幸福不是擁有什麼，而是此刻能感受到什麼。',
-      practiceLabel: '✨ 記錄今日三件小確幸',
+      name: '晴朗',
+      naming: '我此刻平靜，珍惜這份安穩。',
+      empathy: '留住這份暖意，寫下今日三件小確幸吧。',
+      practiceLabel: '✨ 記三件微光',
       jump: 'daily:bedtime'
     },
     {
       id: 'breeze',
       emoji: '🍃',
-      name: '微風輕拂',
-      sub: '有點思緒飄動',
-      naming: '我現在感到思緒有些浮動，我允許自己慢下來。',
-      empathy: '不需要急著趕路。花一分鐘把注意力輕輕放回肚子上，觀察呼吸自然進出，心就會慢慢歸位。',
-      signal: '靈魂導航：每一次回到呼吸，都是對自己最溫柔的照顧。',
-      practiceLabel: '🌬️ 1 分鐘呼吸覺察',
+      name: '微風',
+      naming: '思緒有點飄，我允許自己慢下來。',
+      empathy: '花一分鐘把注意力放回呼吸。',
+      practiceLabel: '🌬️ 1分鐘呼吸',
       jump: 'breathe:calm60'
     },
     {
       id: 'tired',
       emoji: '🌧️',
-      name: '有些疲憊',
-      sub: '身心累了想喘氣',
-      naming: '我現在感到疲憊，我允許這個感覺存在，累不是脆弱，是訊號。',
-      empathy: '你不是不夠努力，而是太努力了。今天照顧自己的第一步，不是做更多，而是「少一點」，給自己無目的的留白。',
-      signal: '靈魂導航：身體正在提醒你——「我需要你注意我一下，休息一下吧。」',
-      practiceLabel: '🍵 三問自我照顧法',
+      name: '疲憊',
+      naming: '累不是脆弱，是身體的提醒。',
+      empathy: '今天少做一點，先聽聽自己最需要什麼。',
+      practiceLabel: '🍵 三問照顧',
       jump: 'daily:three-questions'
     },
     {
       id: 'anxious',
       emoji: '🌪️',
-      name: '焦慮紛亂',
-      sub: '心慌停不下來',
-      naming: '我現在感到焦慮，我看見你了，謝謝你提醒我，但我現在是安全的。',
-      empathy: '焦慮常常是對未來的過度擔心，不代表眼前真的有危險。先不要對抗它，讓我們用 4-2-6 呼吸或五感練習把心拉回當下。',
-      signal: '靈魂導航：焦慮背後往往藏著你非常「關心」的事物。',
-      practiceLabel: '🫧 5-4-3-2-1 五感著陸急救',
+      name: '焦慮',
+      naming: '我看見你了，此刻這裡是安全的。',
+      empathy: '不用對抗焦慮，用五感把心拉回當下。',
+      practiceLabel: '🫧 五感著陸',
       jump: 'breathe:sos'
     },
     {
       id: 'sad',
       emoji: '🌫️',
-      name: '低落悲傷',
-      sub: '心裡沉沉的',
-      naming: '我現在感到低落與悲傷，我不需要馬上好起來，我只陪著自己慢慢走。',
-      empathy: '悲傷不是脆弱，而是內在深處的愛——因為你在乎，才會感到痛。不用逞強，讓我們靜靜待一會兒，陪這份悲傷呼吸。',
-      signal: '靈魂導航：悲傷是愛的證明，允許它存在，本身就是一種勇敢。',
-      practiceLabel: '🌊 90 秒情緒海浪陪伴',
+      name: '低落',
+      naming: '不需要馬上好起來，我陪自己慢慢走。',
+      empathy: '悲傷代表你在乎，靜靜陪情緒流過 90 秒。',
+      practiceLabel: '🌊 90秒海浪',
       jump: 'breathe:wave90'
     },
     {
       id: 'angry',
       emoji: '⚡',
-      name: '委屈生氣',
-      sub: '心裡卡住不舒服',
-      naming: '我現在感到生氣與委屈，它來是有原因的，我願意聽它說話。',
-      empathy: '憤怒與委屈常常不是你的錯，而是你的情感界線被踩到了，或是你付出太多卻忘了照顧自己。先深呼吸，再看看自己真正需要什麼。',
-      signal: '靈魂導航：憤怒是在保護你，提醒你「這裡需要設立界線」。',
-      practiceLabel: '🌬️ 4-2-6 情緒降溫呼吸',
+      name: '委屈',
+      naming: '這個情緒在保護我的界線。',
+      empathy: '先用 4-2-6 長吐氣降溫，再照顧自己。',
+      practiceLabel: '🌬️ 4-2-6 急救',
       jump: 'breathe:426'
     },
     {
       id: 'lonely',
       emoji: '🌙',
-      name: '孤單無助',
-      sub: '渴望被理解擁抱',
-      naming: '我現在感到有點孤單，我知道這不好受，但我不會離開自己。',
-      empathy: '當感覺世界不懂你時，那個小小的內在小孩可能正縮在角落等一個擁抱。現在的你已經長大了，可以成為他最溫柔的靠山。',
-      signal: '靈魂導航：你可以對內在小孩說——「我在這裡，我會陪著你。」',
-      practiceLabel: '🧸 寫給內在小孩一封信',
+      name: '孤單',
+      naming: '我知道不好受，但我不會離開自己。',
+      empathy: '給心中的內在小孩寫一句溫暖的話吧。',
+      practiceLabel: '🧸 寫給自己',
       jump: 'letters:inner-child'
     }
   ],
 
   PERMISSION_CARDS: [
-    {
-      kicker: '你可以「累」',
-      quote: '「每個人都有極限，累不是脆弱，是身體給你的誠實訊號。」',
-      practice: '小練習：今天允許自己放下非必要的事，閉眼深呼吸三次。',
-      ref: '溫柔照顧・給自己的允許'
-    },
-    {
-      kicker: '你可以「慢」',
-      quote: '「生命不是一場比賽，我現在的速度，剛剛好。」',
-      practice: '小練習：挑一天中最想放慢的 5 分鐘，不看手機，只專心喝水或看窗外。',
-      ref: '活出真實・創造自己的節奏'
-    },
-    {
-      kicker: '你可以「不完美」',
-      quote: '「我允許我不完美，因為我正在前進。夠好，就已經很好了。」',
-      practice: '小練習：對鏡子微笑三秒，輕聲說：「謝謝你，一直都在努力。」',
-      ref: '自我和解・擁抱不完美'
-    },
-    {
-      kicker: '你可以「說不」',
-      quote: '「拒絕不等於冷漠；學會說『不』，其實是在說『對我自己是的』。」',
-      practice: '小練習：今天做決定前先問自己：「這真的是我想要的嗎？」',
-      ref: '關係與界線・溫柔而堅定'
-    },
-    {
-      kicker: '你可以「變」',
-      quote: '「我們不是只有一種人生腳本，而是可以隨時調整方向、重新開始的自由個體。」',
-      practice: '小練習：面對未知時對自己說：「雖然我不知道會怎樣，但我相信自己會好的。」',
-      ref: '活出真實・擁抱不確定'
-    },
-    {
-      kicker: '靠近自己',
-      quote: '「療癒不是修理壞掉的機器，而是溫柔靠近原本就完整、只是被忽略的自己。」',
-      practice: '小練習：對自己說一句：「我已經夠好了，現在的我值得被溫柔對待。」',
-      ref: '走進自然・靠近真實自己'
-    },
-    {
-      kicker: '少一點的力量',
-      quote: '「照顧自己的第一步，不是做更多，而是『少一點』——留一點空白給靈魂呼吸。」',
-      practice: '小練習：安排 10 分鐘沒有目的、沒有計畫的發呆時光。',
-      ref: '溫柔照顧・留白的力量'
-    },
-    {
-      kicker: '接住情緒',
-      quote: '「我有權利難過，也有權利慢慢好。情緒需要被接住，而不是急著被解決。」',
-      practice: '小練習：把右手輕放胸口，溫柔說：「我看見你了，我會陪著你。」',
-      ref: '傾聽情緒・接住自己'
-    },
-    {
-      kicker: '內在小孩的依靠',
-      quote: '「你可以放心，我在這裡。我們已經不是當年無助的孩子，現在我可以照顧你。」',
-      practice: '小練習：為自己準備一個單純為了開心、沒有目標的 5 分鐘快樂時刻。',
-      ref: '內在小孩・重建安全感'
-    },
-    {
-      kicker: '成為自己的靠山',
-      quote: '「穩定不是不痛，而是即使痛著，也知道怎麼溫柔陪自己靠岸。」',
-      practice: '小練習：回想一件過去你曾撐過來的事，提醒自己：「我曾經可以，現在也可以。」',
-      ref: '穿越風暴・成為自己的靠山'
-    },
-    {
-      kicker: '放下比較',
-      quote: '「比較讓心變窄，欣賞讓心打開。你不需要和任何人一樣，因為你本來就獨一無二。」',
-      practice: '小練習：寫下一件你最近默默完成的小進展，為自己鼓掌。',
-      ref: '愛的流動・放下比較'
-    },
-    {
-      kicker: '活出真實',
-      quote: '「不需要證明什麼，光是活著就已經很棒了。今天，我允許自己真實地存在。」',
-      practice: '小練習：感受此刻周遭的一道光、一個聲音或一口空氣，對它們說聲謝謝。',
-      ref: '活出真實・剛剛好的人生'
-    }
+    { icon: '🌧️', kicker: '可以「累」', quote: '「累不是脆弱，是身體的訊號。」', practice: '閉眼深呼吸 3 次' },
+    { icon: '🐢', kicker: '可以「慢」', quote: '「我現在的速度，剛剛好。」', practice: '放下手機看窗外 3 分鐘' },
+    { icon: '🌸', kicker: '可以「不完美」', quote: '「夠好，就已經很好了。」', practice: '對鏡子微笑 3 秒' },
+    { icon: '🛡️', kicker: '可以「說不」', quote: '「說『不』，是對自己說『是』。」', practice: '今天少答應一件消耗的事' },
+    { icon: '🦋', kicker: '可以「變」', quote: '「我可以隨時調整方向。」', practice: '允許自己嘗試新步調' },
+    { icon: '🌿', kicker: '靠近自己', quote: '「療癒不是變好，而是靠近自己。」', practice: '輕拍胸口說：我已經夠好了' },
+    { icon: '☁️', kicker: '留白', quote: '「照顧自己，從『少一點』開始。」', practice: '給自己 10 分鐘發呆' },
+    { icon: '🫂', kicker: '接住情緒', quote: '「情緒需要被接住，而非解決。」', practice: '對情緒說：我看見你了' },
+    { icon: '🧸', kicker: '安全感', quote: '「別怕，現在的我會照顧你。」', practice: '做一件單純開心的事' },
+    { icon: '🏔️', kicker: '成為靠山', quote: '「我曾經撐過，現在也可以。」', practice: '肯定今天的一個小進展' },
+    { icon: '✨', kicker: '活出真實', quote: '「光是活著，就已經很棒了。」', practice: '感謝此刻的一道光或一口氣' }
   ],
 
   BREATHING_MODES: {
     '426': {
-      name: '4-2-6 情緒急救呼吸',
-      desc: '情緒風暴來襲時，延長吐氣時間能快速安撫「戰或逃」神經，讓大腦重新恢復平靜。',
+      name: '4-2-6 情緒急救',
+      rhythm: ['吸氣 4s', '輕停 2s', '長吐 6s'],
       phases: [
-        { label: '吸氣', seconds: 4, state: 'inhale', whisper: '慢慢吸氣，讓空氣流進身體…' },
-        { label: '輕停', seconds: 2, state: 'hold', whisper: '溫柔停頓一下，感受你在這裡…' },
-        { label: '長吐氣', seconds: 6, state: 'exhale', whisper: '把緊繃與混亂，隨著吐氣慢慢鬆開…' }
+        { label: '吸氣', seconds: 4, state: 'inhale', whisper: '慢慢吸進平靜' },
+        { label: '輕停', seconds: 2, state: 'hold', whisper: '感受你在這裡' },
+        { label: '長吐', seconds: 6, state: 'exhale', whisper: '鬆開所有緊繃' }
       ]
     },
     '478': {
-      name: '4-7-8 助眠安神呼吸',
-      desc: '透過腹式深呼吸擴張橫膈膜，啟動副交感神經「休息與修復」模式，特別適合睡前與高壓時。',
+      name: '4-7-8 助眠安神',
+      rhythm: ['吸氣 4s', '憋氣 7s', '緩吐 8s'],
       phases: [
-        { label: '吸氣', seconds: 4, state: 'inhale', whisper: '用鼻子緩緩吸氣，感受腹部微微鼓起…' },
-        { label: '憋氣', seconds: 7, state: 'hold', whisper: '你安全了，你可以放鬆…' },
-        { label: '吐氣', seconds: 8, state: 'exhale', whisper: '輕輕吐氣，讓肩膀與眉心徹底沉下來…' }
+        { label: '吸氣', seconds: 4, state: 'inhale', whisper: '腹部柔和鼓起' },
+        { label: '憋氣', seconds: 7, state: 'hold', whisper: '你很安全' },
+        { label: '緩吐', seconds: 8, state: 'exhale', whisper: '肩膀慢慢沉下' }
       ]
     },
     'wave90': {
-      name: '90 秒情緒海浪陪伴',
-      desc: '研究顯示強烈情緒的生理波動約持續 90 秒。在這段時間暫停行動、跟著波浪呼吸，情緒浪潮就會自然退去。',
+      name: '90 秒情緒海浪',
+      rhythm: ['🌊 90 秒', '隨浪吸 4s', '隨浪吐 6s'],
       isCountdown: true,
       totalSeconds: 90,
       phases: [
-        { label: '隨浪吸氣', seconds: 4, state: 'inhale', whisper: '情緒只是暫時造訪的客人，你是這個家的主人…' },
-        { label: '隨浪吐氣', seconds: 6, state: 'exhale', whisper: '不壓抑，也不反擊，只是陪它流過這 90 秒…' }
+        { label: '隨浪吸', seconds: 4, state: 'inhale', whisper: '情緒只是過客' },
+        { label: '隨浪吐', seconds: 6, state: 'exhale', whisper: '陪它自然流過' }
       ]
     },
     'calm60': {
-      name: '1 分鐘腹式呼吸覺察',
-      desc: '把手輕放在肚子上，不用刻意改變什麼，每當雜念飄來，就溫柔地把注意力帶回呼吸。',
+      name: '1 分鐘呼吸覺察',
+      rhythm: ['🍃 60 秒', '吸氣 4s', '吐氣 4s'],
       isCountdown: true,
       totalSeconds: 60,
       phases: [
-        { label: '感受吸氣', seconds: 4, state: 'inhale', whisper: '感受腹部微微起伏，你被溫柔支持著…' },
-        { label: '感受吐氣', seconds: 4, state: 'exhale', whisper: '不評價、不強求，只是靜靜陪伴自己…' }
+        { label: '吸氣', seconds: 4, state: 'inhale', whisper: '單純感受起伏' },
+        { label: '吐氣', seconds: 4, state: 'exhale', whisper: '不評價、只陪伴' }
       ]
     }
   },
 
   GROUNDING_54321: [
-    { num: 5, sense: '視覺・看見 5 樣東西', hint: '看看周圍的植物、光影、杯子、桌紋或遠方的天空，慢慢說出它們的名字。' },
-    { num: 4, sense: '聽覺・聽見 4 種聲音', hint: '留意微風、遠處車聲、空調低鳴、時鐘滴答，或是自己的呼吸聲。' },
-    { num: 3, sense: '觸覺・觸摸 3 個物品', hint: '感受衣服的布料、椅背的支撐、桌面的溫度，或是雙腳踏實踩在地板上的感覺。' },
-    { num: 2, sense: '嗅覺・聞到 2 種氣味', hint: '空氣中的清新味、茶香、咖啡、護手霜，或是乾淨衣物淡淡的味道。' },
-    { num: 1, sense: '味覺・品嚐 1 種味道', hint: '喝一口溫水、含一顆糖，或單純感受此刻舌尖與口腔的溫度。' }
+    { num: 5, icon: '👁️', label: '看 5 樣東西' },
+    { num: 4, icon: '👂', label: '聽 4 種聲音' },
+    { num: 3, icon: '✋', label: '摸 3 個物品' },
+    { num: 2, icon: '👃', label: '聞 2 種氣味' },
+    { num: 1, icon: '👅', label: '嚐 1 種味道' }
   ],
 
   DEFAULT_STABILITY_ITEMS: [
-    '慢慢喝完一杯溫熱的水或花草茶',
-    '做三次深呼吸，吐氣比吸氣長一點',
-    '雙腳踏實踩在地板上，伸展肩頸 30 秒',
-    '去洗一把溫水臉，或泡個熱水澡／泡腳',
-    '聽一首最懂你的音樂或開啟森林雨聲',
-    '整理桌面一個小角落，找回微小的掌控感',
-    '把雙手環抱自己，輕聲說：「我不會離開你」',
-    '離開螢幕 10 分鐘，看看窗外綠意或天空'
+    '🍵 喝一杯溫熱的水或茶',
+    '🌬️ 深呼吸三次，吐氣放慢',
+    '🦶 雙腳踩穩地板伸展肩頸',
+    '🚿 洗溫水臉或泡熱水澡',
+    '🌧️ 開啟森林微雨或海浪聲',
+    '🧹 整理桌面一個小角落',
+    '🫂 抱抱自己說「我在這裡」',
+    '🌳 看窗外綠意或天空'
   ],
 
   BODY_SCAN_ZONES: [
-    {
-      title: '頭頂、額頭與眉心',
-      guide: '輕輕閉上眼睛，把注意力放在眉心與眼周。我們常在不自覺間皺著眉頭扛著煩惱，試著在吐氣時讓眉頭往兩側微微舒展開來。',
-      affirmation: '「謝謝你替我思考了這麼多，現在可以稍微歇一會兒了。」'
-    },
-    {
-      title: '下顎、喉嚨與肩頸',
-      guide: '留意牙關是不是正微微咬緊？肩膀是不是不自覺聳了起來？讓舌頭離開上顎，吐氣時把雙肩自然往下沉兩公分。',
-      affirmation: '「你不需要一直緊繃著防備，此刻這裡是安全的。」'
-    },
-    {
-      title: '胸口與呼吸節奏',
-      guide: '感受胸口是開闊、悶悶的，還是有點微熱？把一隻手輕輕貼在胸口，感受心跳穩定地陪著你。不用改變它，只是聽聽它。',
-      affirmation: '「謝謝你，身體，一直這樣穩穩地陪我活到今天。」'
-    },
-    {
-      title: '腹部與腸胃',
-      guide: '許多沒說出口的壓力與委屈會悄悄躲在胃裡。吸氣時讓肚子柔和地鼓起，吐氣時放鬆腹壁，給內臟一點柔軟的空間。',
-      affirmation: '「我願意慢慢消化這些感受，不急著逼自己吞下去。」'
-    },
-    {
-      title: '雙手、手臂與背部',
-      guide: '感受今天忙碌過的雙手與支撐著你的脊椎。可以輕輕張開手指再自然垂放，揉揉手掌心，讓身體感受到「被照顧」。',
-      affirmation: '「謝謝雙手與脊背一路支撐著我，今天辛苦了。」'
-    },
-    {
-      title: '雙腿與腳底大地連結',
-      guide: '把注意力一路沉到小腿與腳底板，感受地心引力溫柔托住你的重量。你不需要靠自己懸空撐著，大地一直都在承接你。',
-      affirmation: '「我正踏實地站在此刻，謝謝你，親愛的身體。」'
-    }
+    { short: '眉心', title: '頭頂與眉心', guide: '吐氣時，讓緊皺的眉頭微微舒開。', affirmation: '「謝謝你，可以歇一會兒了。」' },
+    { short: '肩頸', title: '下顎與肩頸', guide: '鬆開牙關，雙肩自然往下沉。', affirmation: '「此刻這裡很安全。」' },
+    { short: '胸口', title: '胸口與呼吸', guide: '手輕貼胸口，感受穩定心跳。', affirmation: '「謝謝你一直陪我到今天。」' },
+    { short: '腹部', title: '腹部與腸胃', guide: '吸氣讓肚子柔軟鼓起，鬆開壓力。', affirmation: '「慢慢來，不用硬撐。」' },
+    { short: '雙手', title: '雙手與背部', guide: '張開手指揉揉掌心，感受被照顧。', affirmation: '「謝謝你一路支撐著我。」' },
+    { short: '雙腳', title: '雙腿與腳底', guide: '感受腳底踏實，大地托住你的重量。', affirmation: '「謝謝你，親愛的身體。」' }
   ],
 
   STRESS_SIGNS: [
-    { id: 's1', title: '睡不好，或醒來依然覺得累', desc: '大腦在夜間仍處於緊繃警戒狀態' },
-    { id: 's2', title: '情緒起伏大、容易煩躁或沮喪', desc: '內在緩衝空間已經快見底了' },
-    { id: 's3', title: '無故頭痛、胃痛、或肩頸僵硬', desc: '壓抑的壓力正轉化成身體的提醒' },
-    { id: 's4', title: '對平常喜歡的事物提不起興趣', desc: '身心進入省電保護模式' },
-    { id: 's5', title: '常常忘東忘西、難以集中注意力', desc: '思緒過載，需要「少一點」與留白' }
+    { id: 's1', icon: '😴', title: '睡不好／醒來累' },
+    { id: 's2', icon: '🌩️', title: '情緒起伏／易怒' },
+    { id: 's3', icon: '🤕', title: '頭痛／肩頸緊' },
+    { id: 's4', icon: '🥀', title: '提不起勁' },
+    { id: 's5', icon: '🌫️', title: '難以專心' }
   ],
 
   BOUNDARY_SCENARIOS: [
@@ -314,108 +215,19 @@ window.HEALING_DATA = {
     '「不需要完美才值得被愛，現在這樣的你，就已經很棒了。晚安。」'
   ],
 
-  /* 新手教學導覽步驟：完整涵蓋每一個功能空間，且卡片可自由拖曳移動 */
+  /* 超精簡圖示化新手導覽（每步 1 句話，搭配大圖示與高亮） */
   ONBOARDING_STEPS: [
-    {
-      badge: '歡迎來到自然療癒之森',
-      title: '你的隨身溫柔避風港（導覽卡片可拖曳！）',
-      desc: '這裡將天乙居士《自然療癒之書》的精華轉化為輕鬆上手的日常陪伴工具。如果這張導覽卡片擋到後方畫面，隨時按住卡片最上方的「⋮⋮」就能自由拖曳到任何角落！',
-      tip: '所有日記與書寫只保存在你的瀏覽器本機，右上角「新手導覽」隨時可重播。',
-      tab: 'home',
-      subtab: null,
-      highlight: '.desktop-nav'
-    },
-    {
-      badge: '功能 1・此刻安頓',
-      title: '心情天氣覺察 ＆ 內在森林成長卡片',
-      desc: '首頁上方兩張卡片都可直接點擊：「內在森林微光」會隨你完成療癒練習從萌芽成長到繁花成林；「每日療癒日記」一鍵打開你的專屬日記本。下方點選此刻心情天氣，就能立刻獲得溫柔回應與推薦練習。',
-      tip: '點「記進今日日記」，當下心情就會自動收錄進今天的日記頁。',
-      tab: 'home',
-      subtab: null,
-      highlight: '#mood-selector'
-    },
-    {
-      badge: '功能 2・每日靈感',
-      title: '每日允許時刻 ＆ 快捷入口',
-      desc: '左側的「今日溫柔允許卡」可以隨時抽換並收進日記，提醒自己可以累、可以慢、可以不完美；右側則整理了寫日記、進睡眠模式、90 秒情緒海浪、五感急救與釋放信的快捷入口。',
-      tip: '不用一次做很多，每天挑一個 3 分鐘的小陪伴就很好。',
-      tab: 'home',
-      subtab: null,
-      highlight: '.permission-card-shell'
-    },
-    {
-      badge: '功能 3・自然環境音',
-      title: '背景音自動播放：自動流轉 ＆ 即時調整音量',
-      desc: '開啟程式後就會自動播放柔和的自然背景音，右上角即可直接拉動滑桿調整音量大小。點開「自然音景」可切換森林微雨、晨曦海浪、山谷微風、暖心頌缽，支援自動流轉變換或固定自選。',
-      tip: '拖曳這張卡片可以自由查看右方的完整音景控制面板。',
-      tab: 'home',
-      subtab: null,
-      openSoundPopover: true,
-      highlight: '#sound-popover'
-    },
-    {
-      badge: '功能 4・暗夜睡眠模式',
-      title: '一鍵進入護眼舒眠空間（定時關音・月光呼吸）',
-      desc: '睡前點選頂部的「🌙 睡眠模式」，畫面會立刻切為極低藍光的暗夜星河空間：內建 4-7-8 助眠月光呼吸、把煩惱「放到明天」的釋放欄、螢幕微光亮度調節，以及 15～60 分鐘定時柔和淡出關閉背景音。',
-      tip: '定時結束時音樂會緩慢淡出成靜音，絕不會突然中斷驚醒你。',
-      tab: 'home',
-      subtab: null,
-      highlight: '#open-sleep-btn'
-    },
-    {
-      badge: '功能 5・呼吸與海浪',
-      title: '呼吸引導光圈 ＆ 90 秒情緒海浪',
-      desc: '跟著柔和起伏的呼吸光圈，隨時練習 4-2-6 情緒急救呼吸、4-7-8 助眠呼吸、1 分鐘呼吸覺察，或用「90 秒情緒海浪」平靜陪自己度過強烈情緒的生理波動。',
-      tip: '可自由開關「柔和頌缽提示音」，閉上眼睛也能聽聲跟呼吸。',
-      tab: 'breathe',
-      subtab: 'breathe-guide',
-      highlight: '.breathing-studio'
-    },
-    {
-      badge: '功能 6・情緒急救箱',
-      title: '五感著陸・焦慮分類轉換・專屬穩定清單',
-      desc: '焦慮或混亂時，點右上角橘色「接住自己」按鈕就能立刻進入急救區：用 5-4-3-2-1 五感練習回到現實、把擔憂分成能控制與能放手、把「我很焦慮」轉念成「我在關心」，並照著專屬「穩定清單」一步步回穩。',
-      tip: '穩定清單與安全錨點都能自由新增成最懂你自己的小事。',
-      tab: 'breathe',
-      subtab: 'sos-grounding',
-      highlight: '#view-breathe .subtab-bar'
-    },
-    {
-      badge: '功能 7・內在書寫',
-      title: '給內在小孩的信 ＆ 和解「釋放信」儀式',
-      desc: '在「內在書寫」裡有兩個專屬空間：「給內在小孩的信」提供溫柔開頭與「靜靜唸給自己聽」模式；「釋放信儀式」讓你寫下委屈或舊傷，親手選擇化作微光餘燼、落葉歸土或紙船漂遠，完成後徹底消散不留存。',
-      tip: '釋放信絕不會留下紀錄，讓你毫無顧忌地把情緒交還給過去。',
-      tab: 'letters',
-      subtab: 'release-ritual',
-      highlight: '#view-letters .subtab-bar'
-    },
-    {
-      badge: '功能 8・日常身心練習',
-      title: '三問自我照顧・身體掃描・壓力覺察',
-      desc: '在「日常練習」中，你可以用三句溫柔自問聽見內心需求、透過 6 個部位的互動身體掃描從頭到腳鬆開緊繃，也能隨時檢核壓力的五大身體訊號，練習「少一點」微調生活。',
-      tip: '每個練習只要 3 到 5 分鐘，寫完都會自動收進今日日記。',
-      tab: 'daily',
-      subtab: 'three-questions',
-      highlight: '#view-daily .subtab-bar'
-    },
-    {
-      badge: '功能 9・關係與睡前儀式',
-      title: '溫柔界線「我」訊息 ＆ 睡前安撫儀式',
-      desc: '切換到「溫柔界線表達」可練習把壓抑或指責轉換成溫柔堅定的「我感覺…我希望…」並一鍵複製；「睡前安撫儀式」則陪你勾選放鬆步驟、記錄今日三件小肯定，並能直接進入睡眠模式。',
-      tip: '記得睡前對自己說一句：「今天辛苦了，現在可以安心休息了。」',
-      tab: 'daily',
-      subtab: 'boundaries',
-      highlight: '#panel-boundaries .sanctuary-card'
-    },
-    {
-      badge: '功能 10・每日療癒日記與 Google 匯出',
-      title: '月曆式每日日記本・Google 行事曆／文件／雲端匯出',
-      desc: '在「日記與地圖」裡，左側月曆標記你每天的陪伴足跡，點選「☁️ 匯出到 Google」即可把日記一鍵匯出至 Google 行事曆（含每日療癒提醒）、Google 文件或備份到 Google 雲端硬碟；切換到「內在森林療癒地圖」則可點亮微光灌溉森林！',
-      tip: '準備好了嗎？現在就照著自己的步調，開啟這趟溫柔旅程吧！',
-      tab: 'map',
-      subtab: 'my-journal',
-      highlight: '.diary-layout'
-    }
+    { icon: '🌿', badge: '歡迎', title: '自然療癒之森（卡片可拖曳）', desc: '按住上方「⋮⋮」可隨意移動本卡。全部只存本機，安心無壓力。', tab: 'home', subtab: null, highlight: '.desktop-nav' },
+    { icon: '🌤️', badge: '安頓', title: '點選心情天氣', desc: '選一個此刻天氣，馬上收到專屬小練習與溫柔一句話。', tab: 'home', subtab: null, highlight: '#mood-selector' },
+    { icon: '✨', badge: '快捷', title: '每日允許卡 ＆ 一鍵入口', desc: '抽一張今日允許，或點右側大圖磚 3 秒進入練習。', tab: 'home', subtab: null, highlight: '.visual-tile-grid' },
+    { icon: '🎧', badge: '音景', title: '背景音自動流轉 ＆ 音量', desc: '開啟即自動播放自然音，可自選音景或直接滑動頂部音量。', tab: 'home', subtab: null, openSoundPopover: true, highlight: '#sound-popover' },
+    { icon: '🌙', badge: '睡眠', title: '暗夜睡眠模式', desc: '低藍光護眼、4-7-8 助眠呼吸、定時柔和淡出關音。', tab: 'home', subtab: null, highlight: '#open-sleep-btn' },
+    { icon: '🌬️', badge: '呼吸', title: '呼吸光圈 ＆ 90 秒海浪', desc: '跟著光圈吸吐，快速降溫或平靜度過情緒浪潮。', tab: 'breathe', subtab: 'breathe-guide', highlight: '.breathing-studio' },
+    { icon: '🫧', badge: '急救', title: '五感著陸・焦慮放手・穩定清單', desc: '心慌時點亮五感卡片、把擔憂交給風放手。', tab: 'breathe', subtab: 'sos-grounding', highlight: '#view-breathe .subtab-bar' },
+    { icon: '🕊️', badge: '書寫', title: '內在小孩 ＆ 釋放信動畫', desc: '寫信抱抱小時候的自己，或讓委屈化作星火／落葉／紙船飄走。', tab: 'letters', subtab: 'release-ritual', highlight: '#view-letters .subtab-bar' },
+    { icon: '🧘', badge: '身心', title: '互動身體掃描 ＆ 壓力電量', desc: '點擊身體光點傾聽緊繃，隨時檢視身心電量。', tab: 'daily', subtab: 'body-scan', highlight: '#body-silhouette-svg' },
+    { icon: '💬', badge: '界線', title: '溫柔界線 ＆ 睡前小儀式', desc: '練習溫柔堅定的「我」訊息，睡前收下今日三件微光。', tab: 'daily', subtab: 'boundaries', highlight: '#view-daily .subtab-bar' },
+    { icon: '📓', badge: '日記', title: '月曆日記・Google 匯出・微光森林', desc: '每天記一筆，支援匯出 Google 行事曆／文件／雲端，點亮微光灌溉森林！', tab: 'map', subtab: 'my-journal', highlight: '.diary-layout' }
   ],
 
   /* 十大溫柔療癒主題（純中文呈現，無章節編號負擔） */
