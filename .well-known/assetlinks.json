@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.tianyi.naturalhealing",
+    "sha256_cert_fingerprints": [
+      "D5:62:B7:60:E5:84:F3:D1:2C:E8:C2:B9:A2:2B:9B:FE:B0:B9:D5:17:D9:79:F2:86:AC:9B:B8:37:94:27:1F:26"
+    ]
+  }
+}]
